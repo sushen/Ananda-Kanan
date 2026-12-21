@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="bn"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>আনন্দ কানন • পাঠাগার</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(94%,900px);background:#e8ede6;color:#183f36;font:18px/1.7 "Nirmala UI",sans-serif}
+header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header,footer{padding:18px 0}strong{font-size:24px}
+button,select{font:inherit;font-size:16px;color:inherit;background:transparent;border:1px solid #96aaa0;border-radius:8px;padding:7px 13px;cursor:pointer}button:hover,.primary{background:#194d40;color:white}button:disabled{opacity:.4;cursor:default}
+main{background:linear-gradient(90deg,#e9decb,transparent 3%),#fffcf3;min-height:70vh;padding:clamp(22px,6vw,72px);box-shadow:0 8px 26px #22392c18,0 4px #ddd6c5,0 6px #fffdf6;border-left:5px solid #286052;border-radius:3px 12px 12px 3px}
+h1,h2{font-family:"Nirmala UI",serif;line-height:1.4;margin:14px 0}h1{font-size:clamp(30px,5vw,46px)}small{color:#89502e}p{white-space:pre-wrap}.row{padding:14px 0;border-bottom:1px solid #dedbcb}.center{text-align:center;padding-top:14vh}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin:24px 0}.grid button{background:#245548;color:#fff5d8;border:0;border-left:6px double #ffffff55;padding:23px 6px}.grid button:nth-child(3n+2){background:#864c38}.grid button:nth-child(3n){background:#43576b}.grid button:hover{transform:translateY(-3px)}
+aside{padding:16px;background:#f2eddd;margin:20px 0;border-radius:10px}label{display:block;padding:6px}input{accent-color:#194d40;width:18px;height:18px}
+@media print{header,footer,aside,nav,button,small{display:none}body,main{background:white;color:black;width:100%;border:none;box-shadow:none;padding:0}article+article{break-before:page}}
+figure{margin:0;height:70vh;display:grid;place-items:center;background:#ede9db;color:#796e55;outline:1px dashed #bfb69f;outline-offset:-10px}
+figure img{width:100%;height:100%;min-height:0;object-fit:contain}summary{cursor:pointer;padding:12px 0}
+main:has(article){padding:12px}
+@media print{details{display:none}main:has(article){padding:0}figure{height:96vh;break-inside:avoid;outline:none}}
+</style>
+<header><strong>❧ আনন্দ কানন</strong><nav><button onclick="catalog()">২০টি বই</button><button onclick="show(4)">সূচিপত্র</button><button onclick="order()">মুদ্রণ</button></nav></header>
+<main id="paper" tabindex="-1"></main>
+<footer><button id="prev" onclick="show(page-1)">← আগের পাতা</button><span id="statusLine"></span><button class="primary" id="next" onclick="show(page+1)">পরের পাতা →</button></footer>
+<script type="text/markdown" id="sample">
+# নমুনা অধ্যায়
+
+[এখানে অধ্যায়ের মূল লেখা যুক্ত হবে।]
+</script>
+<script>
+const bn=n=>n.toLocaleString('bn-BD'), $=id=>document.getElementById(id)
+const books=Array.from({length:20},(_,i)=>({id:i+1,title:'বই '+bn(i+1),parts:Array.from({length:3},(_,j)=>({
+ id:j+1,title:'অধ্যায় '+bn(j+1),pages:1,price:i+j===0?100:null,md:i+j===0?$('sample').textContent.trim():''}))}))
+let book=books[0],page=0,selection=[],memory=new Set()
+const key=c=>'ananda-demo:'+book.id+':'+c.id
+function paid(c){try{return memory.has(key(c))||localStorage.getItem(key(c))==='yes'}catch{return memory.has(key(c))}}
+function render(html,label,reading=false){
+ $('paper').innerHTML=html
+ $('statusLine').textContent=book.title+' · '+label
+ $('prev').disabled=reading&&page===0
+ $('next').disabled=reading&&page===4+book.parts.length
+ $('prev').onclick=()=>show(reading?page-1:4)
+ $('next').onclick=()=>show(reading?page+1:0)
+ $('prev').textContent=reading?'← আগের পাতা':'← সূচিপত্র'
+ $('next').textContent=reading?'পরের পাতা →':'প্রচ্ছদ →'
+ window.scrollTo(0,0)
+}
+function catalog(){render('<small>আনন্দ কানন / সংগ্রহ</small><h1>বই বেছে নিন</h1><div class="grid">'+books.map((b,i)=>`<button onclick="book=books[${i}];show(4)">${b.title}</button>`).join('')+'</div>শুধু বই ১-এর প্রথম অধ্যায়ে নমুনা আছে।','পাঠাগার')}
+function markdown(c){
+ const article=document.createElement('article')
+ for(const s of c.md.split(/\n\s*\n/)){
+ const el=document.createElement(s.startsWith('# ')?'h1':'p')
+ el.textContent=s.replace(/^# /,'');article.append(el)}
+ const scene=document.createElement('figure')
+ if(c.art){const img=new Image();img.src=c.art;img.alt=c.title;scene.append(img)}
+ else scene.textContent='[ দৃশ্যচিত্রের স্থান ]'
+ return '<article>'+scene.outerHTML+'<details><summary>লেখা পড়ুন</summary>'+article.innerHTML+'</details></article>'
+}
+function show(n){
+ page=n
+ const labels=['প্রচ্ছদ','প্রকাশক','উৎসর্গ','ফাঁকা পাতা','সূচিপত্র']
+ let html=''
+ if(n===1||n===2)html=`<div class="center"><h1>${labels[n]}</h1><p>[পরে যুক্ত হবে]</p></div>`
+ if(n===4)html=`<small>${book.title} / নাম পরে যুক্ত হবে</small><h1>সূচিপত্র</h1><button onclick="show(0)">প্রচ্ছদ</button> <button onclick="show(1)">প্রকাশক</button> <button onclick="show(2)">উৎসর্গ</button>`+book.parts.map((c,i)=>`<div class="row">${c.title}<button onclick="show(${5+i})">${!c.md?'শীঘ্রই':paid(c)?'পড়ুন':'নমুনা · ৳'+bn(c.price)}</button></div>`).join('')+'<p><button onclick="order()">অংশ বাছাই ও মুদ্রণ</button></p>'
+ const c=book.parts[n-5]
+ if(c)html=!c.md?`<h1>${c.title}</h1>লেখা পরে যুক্ত হবে।`:paid(c)?markdown(c)+'<aside><button onclick="print()">PDF / প্রিন্ট</button> <button onclick="order()">পেপারব্যাক</button> <button onclick="resetDemo()">ডেমো আবার দেখুন</button></aside>':
+ `<small>${book.title} / ${c.title}</small><h1>নমুনা মূল্য ৳${bn(c.price)}</h1>
+ শুধু এই অধ্যায়ের জন্য একটি মাধ্যম বেছে নিন।
+ <aside>${['bKash','Nagad','Dutch-Bangla Bank QR','USDT (International)'].map((m,i)=>`<label><input type="radio" name="method" ${i?'':'checked'}> ${m} — ডেমো</label>`).join('')}</aside>
+ <p>কোনো টাকা পাঠাবেন না। এটি শুধু পরীক্ষার জন্য। নিশ্চিত করলে এই ব্রাউজারে অধ্যায়টি খুলবে।</p>
+ <button class="primary" onclick="confirmDemo()">ডেমো পেমেন্ট নিশ্চিত করে পড়ুন →</button>`
+ render(html,labels[n]||c.title,true)
+}
+function confirmDemo(){const k=key(book.parts[page-5]);memory.add(k);try{localStorage.setItem(k,'yes')}catch{}show(page)}
+function resetDemo(){const k=key(book.parts[page-5]);memory.delete(k);try{localStorage.removeItem(k)}catch{}show(page)}
+function order(){
+ render(`<small>${book.title} / অর্ডারের নমুনা</small><h1>পেপারব্যাক</h1>প্রতি পৃষ্ঠা ৳১ · নমুনা পৃষ্ঠাসংখ্যা
+ ${book.parts.map((c,i)=>`<label class="row"><span><input type="checkbox" onchange="total()" ${i===0?'checked':''}> ${c.title}</span> ${bn(c.pages)} পৃষ্ঠা</label>`).join('')}
+ <aside id="cost"></aside><button id="pdf" onclick="preview()">PDF / প্রিন্ট প্রিভিউ</button><p>ডেলিভারি খরচ পরে নির্ধারিত হবে। কোনো অর্ডার পাঠানো হবে না।</p>`,'মুদ্রণ');total()
+}
+function total(){
+ const boxes=document.querySelectorAll('main input')
+ selection=book.parts.filter((c,i)=>boxes[i].checked)
+ const count=selection.reduce((v,c)=>v+c.pages,0),ready=count>0&&selection.every(c=>c.md&&paid(c))
+ $('cost').textContent=bn(count)+' পৃষ্ঠা · ৳'+bn(count)+' + ডেলিভারি'+(ready?'':'। PDF পেতে কেবল প্রকাশিত ও আনলক করা অধ্যায় বাছুন।')
+ $('pdf').disabled=!ready
+}
+function preview(){if(selection.every(c=>c.md&&paid(c)))render(selection.map(markdown).join('')+'<button onclick="print()">PDF / প্রিন্ট</button>','প্রিভিউ')}
+show(0)
+</script></html>
