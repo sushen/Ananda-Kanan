@@ -1,0 +1,6 @@
+/.author/
+/.env
+/.env.*
+/*.tmp
+/node_modules/
+/*.log

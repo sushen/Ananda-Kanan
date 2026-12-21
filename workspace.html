@@ -1,0 +1,29 @@
+<!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>আনন্দকানন · লেখার ঘর</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ee;color:#153e36;font:17px/1.7 "Nirmala UI",sans-serif}
+header{background:#102f2b;color:#fff8df;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw}
+a{color:inherit}main{max-width:1150px;margin:36px auto;padding:0 4vw;display:grid;grid-template-columns: minmax(280px,360px) 1fr;gap:36px}
+nav{align-self:start;position:sticky;top:18px;background:#fff;color:#153e36;padding:24px;border-radius:10px}
+h1,h2{font-size:24px;margin:0 0 15px}button{display:block;font:inherit;cursor:pointer;color:inherit;background:transparent;border:1px solid #89a399;width:100%;padding:10px;border-radius:5px;margin:10px 0}
+.primary{background:#164839;color:white}button:disabled{opacity:.45;cursor:default}
+small{display:block;color:#486456}progress{width:100%;accent-color:#246758}summary{cursor:pointer;padding:14px 0;font-weight:bold}details{border-bottom:1px solid #d5d4c6}article{padding:8px 12px}article.active{background:#f4dfb8}article.done{color:#396458}
+@media(max-width:760px){main{display:block;margin:20px auto}nav{position:static;margin-bottom:26px}header{font-size:15px}}
+#continuous{position:relative;overflow:hidden;background:#164839;color:white}
+#continuous.working:after{content:"";position:absolute;pointer-events:none;bottom:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,transparent,#ffda87,transparent) 0 0/50% 100% no-repeat;animation:flow 1.6s linear infinite}
+@keyframes flow{from{background-position:-100% 0}to{background-position:200% 0}}
+@media(prefers-reduced-motion:reduce){#continuous.working:after{animation:none;background:#ffda87}}
+#upcoming,#total{font-size:20px;margin-bottom:6px}
+#elapsed,#result{font-size:15px;margin:4px 0}
+</style>
+<header><strong>আনন্দকানন · লেখার ঘর</strong><a href="/reader" target="_blank" rel="noopener">বই খুলুন ↗</a></header>
+<main><nav aria-label="লেখার মেনু"><small>লেখার মেনু</small><h2 id="upcoming"></h2>
+<div id="current" hidden><span id="elapsed" role="timer"></span></div><p role="status" id="result"></p>
+
+<button disabled id="continuous">ধারাবাহিক লেখা শুরু করুন</button>
+<details id="options"><summary>অন্যান্য বিকল্প</summary><button disabled id="writeNext">পরের অধ্যায় লিখুন</button></details>
+<small>প্রতি অধ্যায়ে Vibi-তে সূচি ও আগের লেখার অংশ পাঠানো হবে এবং খরচ হবে। পাতা বন্ধ করলেও কাজ চলবে। থামালে চলতি অধ্যায় শেষ হবে।</small></nav>
+<section><h1 aria-live="polite"><span id="total">অধ্যায় তালিকা</span> · <span id="percent"></span></h1><progress hidden id="bar"></progress><div id="list"></div></section></main>
+<!--controller--></html>
+
+
