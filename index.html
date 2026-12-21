@@ -17,6 +17,7 @@ main:has(article){padding:12px}
 @media print{details{display:none}main:has(article){padding:0}figure{height:96vh;break-inside:avoid;outline:none}}
 </style>
 <header><strong>❧ আনন্দ কানন</strong><nav><button onclick="catalog()">২০টি বই</button><button onclick="show(4)">সূচিপত্র</button><button onclick="order()">মুদ্রণ</button></nav></header>
+<select id="language" aria-label="Language"><option value="bn">বাংলা</option><option value="en">English</option><option value="he">עברית</option></select>
 <main id="paper" tabindex="-1"></main>
 <footer><button id="prev" onclick="show(page-1)">← আগের পাতা</button><span id="statusLine"></span><button class="primary" id="next" onclick="show(page+1)">পরের পাতা →</button></footer>
 <script type="text/markdown" id="sample">
@@ -29,7 +30,7 @@ const bn=n=>n.toLocaleString('bn-BD'), $=id=>document.getElementById(id)
 const books=Array.from({length:20},(_,i)=>({id:i+1,title:'বই '+bn(i+1),parts:Array.from({length:3},(_,j)=>({
  id:j+1,title:'অধ্যায় '+bn(j+1),pages:1,price:i+j===0?100:null,md:i+j===0?$('sample').textContent.trim():''}))}))
 let book=books[0],page=0,selection=[],memory=new Set()
-const key=c=>'ananda-demo:'+book.id+':'+c.id
+const key=c=>'ananda-demo:'+lang+':'+book.id+':'+c.id
 function paid(c){try{return memory.has(key(c))||localStorage.getItem(key(c))==='yes'}catch{return memory.has(key(c))}}
 function render(html,label,reading=false){
  $('paper').innerHTML=html
@@ -63,7 +64,7 @@ function show(n){
  if(c)html=!c.md?`<h1>${c.title}</h1>লেখা পরে যুক্ত হবে।`:paid(c)?markdown(c)+'<aside><button onclick="print()">PDF / প্রিন্ট</button> <button onclick="order()">পেপারব্যাক</button> <button onclick="resetDemo()">ডেমো আবার দেখুন</button></aside>':
  `<small>${book.title} / ${c.title}</small><h1>নমুনা মূল্য ৳${bn(c.price)}</h1>
  শুধু এই অধ্যায়ের জন্য একটি মাধ্যম বেছে নিন।
- <aside>${['bKash','Nagad','Dutch-Bangla Bank QR','USDT (International)'].map((m,i)=>`<label><input type="radio" name="method" ${i?'':'checked'}> ${m} — ডেমো</label>`).join('')}</aside>
+ <aside>${methods[lang].map((m,i)=>`<label><input type="radio" name="method" ${i?'':'checked'}> ${m} — ডেমো</label>`).join('')}</aside>
  <p>কোনো টাকা পাঠাবেন না। এটি শুধু পরীক্ষার জন্য। নিশ্চিত করলে এই ব্রাউজারে অধ্যায়টি খুলবে।</p>
  <button class="primary" onclick="confirmDemo()">ডেমো পেমেন্ট নিশ্চিত করে পড়ুন →</button>`
  render(html,labels[n]||c.title,true)
@@ -83,5 +84,68 @@ function total(){
  $('pdf').disabled=!ready
 }
 function preview(){if(selection.every(c=>c.md&&paid(c)))render(selection.map(markdown).join('')+'<button onclick="print()">PDF / প্রিন্ট</button>','প্রিভিউ')}
+const translations=`আনন্দ কানন|Ananda Kanan|אננדה קאנאן
+২০টি বই|20 books|20 ספרים
+সূচিপত্র|Contents|תוכן עניינים
+মুদ্রণ|Print|הדפסה
+আগের পাতা|Previous|הקודם
+পরের পাতা|Next|הבא
+প্রচ্ছদ|Cover|כריכה
+প্রকাশক|Publisher|הוצאה לאור
+উৎসর্গ|Dedication|הקדשה
+ফাঁকা পাতা|Blank page|עמוד ריק
+শুধু বই ১-এর প্রথম অধ্যায়ে নমুনা আছে।|Only book 1, chapter 1 has a sample.|הדוגמה זמינה רק בפרק הראשון של הספר הראשון.
+বই বেছে নিন|Choose a book|בחירת ספר
+পাঠাগার|Library|ספרייה
+নাম পরে যুক্ত হবে|Title pending|שם הספר יתווסף בהמשך
+লেখা পরে যুক্ত হবে।|Text coming soon.|הטקסט יתווסף בהמשך.
+পরে যুক্ত হবে|Coming soon|בקרוב
+শীঘ্রই|Coming soon|בקרוב
+অংশ বাছাই ও মুদ্রণ|Select sections and print|בחירת חלקים והדפסה
+শুধু এই অধ্যায়ের জন্য একটি মাধ্যম বেছে নিন।|Choose a method for this chapter only.|בחרו אמצעי תשלום לפרק זה בלבד.
+কোনো টাকা পাঠাবেন না। এটি শুধু পরীক্ষার জন্য। নিশ্চিত করলে এই ব্রাউজারে অধ্যায়টি খুলবে।|Demo only. Do not send money. Confirm to unlock in this browser.|הדגמה בלבד. אין לשלוח כסף. אישור יפתח את הפרק בדפדפן זה.
+ডেমো পেমেন্ট নিশ্চিত করে পড়ুন|Confirm demo payment and read|אישור תשלום לדוגמה וקריאה
+ডেমো আবার দেখুন|Reset demo|איפוס הדגמה
+ডেমো|Demo|הדגמה
+দৃশ্যচিত্রের স্থান|Scene artwork placeholder|מקום לאיור
+লেখা পড়ুন|Read text|קריאת הטקסט
+পড়ুন|Read|קריאה
+এখানে অধ্যায়ের মূল লেখা যুক্ত হবে।|Chapter text goes here.|כאן יופיע תוכן הפרק.
+পেপারব্যাক|Paperback|כריכה רכה
+অর্ডারের নমুনা|Order preview|תצוגת הזמנה
+নমুনা পৃষ্ঠাসংখ্যা|illustrative page counts|מספר עמודים לדוגמה
+প্রতি পৃষ্ঠা|Per page|לכל עמוד
+ডেলিভারি খরচ পরে নির্ধারিত হবে। কোনো অর্ডার পাঠানো হবে না।|Delivery cost pending. No order will be sent.|דמי המשלוח ייקבעו בהמשך. ההזמנה לא תישלח.
+। PDF পেতে কেবল প্রকাশিত ও আনলক করা অধ্যায় বাছুন।|. Select only published, unlocked chapters for PDF.|. לקובץ PDF בחרו רק פרקים שפורסמו ונפתחו.
+ডেলিভারি|delivery|משלוח
+পৃষ্ঠা|pages|עמודים
+প্রিন্ট|Print|הדפסה
+প্রিভিউ|Preview|תצוגה מקדימה
+নমুনা মূল্য|Example price|מחיר לדוגמה
+নমুনা|Sample|דוגמה
+বই|Book|ספר
+অধ্যায়|Chapter|פרק`.split('\n').map(line=>line.split('|'))
+const methods={bn:['bKash'],en:['USDT'],he:['USDT']}
+const lang=['en','he'].includes(location.hash.slice(1))?location.hash.slice(1):'bn'
+document.documentElement.lang=lang
+document.documentElement.dir=lang==='he'?'rtl':'ltr'
+$('language').value=lang
+$('language').onchange=e=>{location.hash=e.target.value;location.reload()}
+function translate(s){
+ if(lang==='bn')return s
+ for(const [bn,en,he] of translations)s=s.replaceAll(bn,lang==='he'?he:en)
+ return s.replace(/[০-৯]/g,d=>d.charCodeAt(0)-2534).replace(/[←→]/g,a=>lang==='he'?(a==='←'?'→':'←'):a)
+}
+function localize(){
+ const nodes=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
+ while(nodes.nextNode()){
+ const t=nodes.currentNode
+ if(!t.parentElement.closest('script,select')&&/[\u0980-\u09ff]/.test(t.data))t.data=translate(t.data)
+ }
+}
+document.title=translate(document.title)
 show(0)
+localize()
+new MutationObserver(localize).observe(document.body,{childList:true,subtree:true})
 </script></html>
+
