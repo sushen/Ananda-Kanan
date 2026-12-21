@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="bn"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>আনন্দ কানন • পাঠাগার</title>
+<title>আনন্দকানন • পাঠাগার</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;width:min(94%,900px);background:#e8ede6;color:#183f36;font:18px/1.7 "Nirmala UI",sans-serif}
 header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header,footer{padding:18px 0}strong{font-size:24px}
 button,select{font:inherit;font-size:16px;color:inherit;background:transparent;border:1px solid #96aaa0;border-radius:8px;padding:7px 13px;cursor:pointer}button:hover,.primary{background:#194d40;color:white}button:disabled{opacity:.4;cursor:default}
 main{background:linear-gradient(90deg,#e9decb,transparent 3%),#fffcf3;min-height:70vh;padding:clamp(22px,6vw,72px);box-shadow:0 8px 26px #22392c18,0 4px #ddd6c5,0 6px #fffdf6;border-left:5px solid #286052;border-radius:3px 12px 12px 3px}
 h1,h2{font-family:"Nirmala UI",serif;line-height:1.4;margin:14px 0}h1{font-size:clamp(30px,5vw,46px)}small{color:#89502e}p{white-space:pre-wrap}.row{padding:14px 0;border-bottom:1px solid #dedbcb}.center{text-align:center;padding-top:14vh}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin:24px 0}.grid button{background:#245548;color:#fff5d8;border:0;border-left:6px double #ffffff55;padding:23px 6px}.grid button:nth-child(3n+2){background:#864c38}.grid button:nth-child(3n){background:#43576b}.grid button:hover{transform:translateY(-3px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:24px 0}.grid button{background:#245548;color:#fff5d8;border:0;border-left:6px double #ffffff55;padding:23px 6px}.grid button:nth-child(3n+2){background:#864c38}.grid button:nth-child(3n){background:#43576b}.grid button:hover{transform:translateY(-3px)}
 aside{padding:16px;background:#f2eddd;margin:20px 0;border-radius:10px}label{display:block;padding:6px}input{accent-color:#194d40;width:18px;height:18px}
 @media print{header,footer,aside,nav,button,small{display:none}body,main{background:white;color:black;width:100%;border:none;box-shadow:none;padding:0}article+article{break-before:page}}
 figure{margin:0;height:70vh;display:grid;place-items:center;background:#ede9db;color:#796e55;outline:1px dashed #bfb69f;outline-offset:-10px}
@@ -16,19 +16,14 @@ figure img{width:100%;height:100%;min-height:0;object-fit:contain}summary{cursor
 main:has(article){padding:12px}
 @media print{details{display:none}main:has(article){padding:0}figure{height:96vh;break-inside:avoid;outline:none}}
 </style>
-<header><strong>❧ আনন্দ কানন</strong><nav><button onclick="catalog()">২০টি বই</button><button onclick="show(4)">সূচিপত্র</button><button onclick="order()">মুদ্রণ</button></nav></header>
+<header><strong>❧ আনন্দকানন</strong><nav><button onclick="catalog()">২০টি খণ্ড</button><button onclick="show(4)">সূচিপত্র</button><button onclick="order()">মুদ্রণ</button></nav></header>
 <select id="language" aria-label="Language"><option value="bn">বাংলা</option><option value="en">English</option><option value="he">עברית</option></select>
 <main id="paper" tabindex="-1"></main>
 <footer><button id="prev" onclick="show(page-1)">← আগের পাতা</button><span id="statusLine"></span><button class="primary" id="next" onclick="show(page+1)">পরের পাতা →</button></footer>
-<script type="text/markdown" id="sample">
-# নমুনা অধ্যায়
-
-[এখানে অধ্যায়ের মূল লেখা যুক্ত হবে।]
-</script>
 <script>
 const bn=n=>n.toLocaleString('bn-BD'), $=id=>document.getElementById(id)
-const books=Array.from({length:20},(_,i)=>({id:i+1,title:'বই '+bn(i+1),parts:Array.from({length:3},(_,j)=>({
- id:j+1,title:'অধ্যায় '+bn(j+1),pages:1,price:i+j===0?100:null,md:i+j===0?$('sample').textContent.trim():''}))}))
+const catalogData=[["প্রথম খণ্ড — অস্তিত্ব", [[1, "অধ্যায় ১ — আমি কে?"], [2, "অধ্যায় ২ — মহাবিশ্ব ও মানবচেতনা"], [3, "অধ্যায় ৩ — জীবনের মৌলিক আকাঙ্ক্ষা"], [4, "অধ্যায় ৪ — সুখ, আনন্দ ও পরিতৃপ্তি"], [5, "অধ্যায় ৫ — জীবনের চার পুরুষার্থ"]]], ["দ্বিতীয় খণ্ড — শরীর", [[6, "অধ্যায় ৬ — নিজের শরীর সম্পর্কে সচেতনতা"], [7, "অধ্যায় ৭ — পঞ্চেন্দ্রিয় ও অনুভূতির জগৎ"], [8, "অধ্যায় ৮ — মস্তিষ্ক ও মন"], [9, "অধ্যায় ৯ — শ্বাস ও জীবনের ছন্দ"], [10, "অধ্যায় ১০ — হরমোন, আবেগ ও আকর্ষণ"], [11, "অধ্যায় ১১ — স্পর্শের বিজ্ঞান"], [12, "অধ্যায় ১২ — নিদ্রা, স্বপ্ন ও চেতনার পরিবর্তন"]]], ["তৃতীয় খণ্ড — ধ্যান", [[13, "অধ্যায় ১৩ — মানুষ কেন ধ্যান করে?"], [14, "অধ্যায় ১৪ — ধ্যানের নৃতাত্ত্বিক ইতিহাস"], [15, "অধ্যায় ১৫ — ধ্যানের প্রধান পদ্ধতি"], [16, "অধ্যায় ১৬ — ধ্যানের বিজ্ঞান ও সীমাবদ্ধতা"]]], ["চতুর্থ খণ্ড — ভারতীয় যোগদর্শন", [[17, "অধ্যায় ১৭ — বৈদিক ও উপনিষদীয় দর্শন"], [18, "অধ্যায় ১৮ — ভারতের ষড়দর্শন"], [19, "অধ্যায় ১৯ — পতঞ্জলির যোগসূত্র"], [20, "অধ্যায় ২০ — অষ্টাঙ্গ যোগ"], [21, "অধ্যায় ২১ — যোগের বিভিন্ন শাখা"], [22, "অধ্যায় ২২ — প্রাণায়াম ও শ্বাসসাধনা"], [23, "অধ্যায় ২৩ — ধ্যানের ভারতীয় পদ্ধতি"], [24, "অধ্যায় ২৪ — চেয়ার যোগ"]]], ["পঞ্চম খণ্ড — চীনা তাও ও চেয়ার তাইচি", [[25, "অধ্যায় ২৫ — চীনা জীবনদর্শন"], [26, "অধ্যায় ২৬ — চীনা ঐতিহ্যগত দেহতত্ত্ব"], [27, "অধ্যায় ২৭ — চিগং"], [28, "অধ্যায় ২৮ — তাইচিচুয়ানের ইতিহাস"], [29, "অধ্যায় ২৯ — তাইচির গতিদর্শন"], [30, "অধ্যায় ৩০ — একটি চেয়ারের দর্শন"], [31, "অধ্যায় ৩১ — চেয়ার তাইচির প্রস্তুতি"], [32, "অধ্যায় ৩২ — শরীরের জাগরণ"], [33, "অধ্যায় ৩৩ — চেয়ার তাইচির আঠারোটি গতিবিন্যাস"], [34, "অধ্যায় ৩৪ — উন্নত চেয়ার তাইচি"], [35, "অধ্যায় ৩৫ — যুগল চেয়ার তাইচি"]]], ["ষষ্ঠ খণ্ড — জাপানি জেন ও নীরবতার সৌন্দর্য", [[36, "অধ্যায় ৩৬ — ভারতীয় ধ্যান থেকে জাপানি জেন"], [37, "অধ্যায় ৩৭ — জাপানি নান্দনিক জীবনদর্শন"], [38, "অধ্যায় ৩৮ — জাজেন ও চেয়ার জাজেন"], [39, "অধ্যায় ৩৯ — দৈনন্দিন জীবনে জেন"], [40, "অধ্যায় ৪০ — জেন ও চেয়ার তাইচির তুলনা"]]], ["সপ্তম খণ্ড — গ্রিক ও রোমান মেডিটেশন", [[41, "অধ্যায় ৪১ — সক্রেটিস ও আত্মজিজ্ঞাসা"], [42, "অধ্যায় ৪২ — প্লেটো ও প্রেমের দর্শন"], [43, "অধ্যায় ৪৩ — এপিকিউরাসের আনন্দকানন"], [44, "অধ্যায় ৪৪ — স্টোইক দর্শন"], [45, "অধ্যায় ৪৫ — মার্কাস অরেলিয়াস"], [46, "অধ্যায় ৪৬ — সেনেকা ও সময়ের দর্শন"], [47, "অধ্যায় ৪৭ — এপিকটিটাস ও স্বাধীনতা"], [48, "অধ্যায় ৪৮ — রোমান মেডিটেশনের ব্যবহারিক পদ্ধতি"]]], ["অষ্টম খণ্ড — বিশ্বধ্যানের অন্যান্য ধারা", [[49, "অধ্যায় ৪৯ — বৌদ্ধ ধ্যান"], [50, "অধ্যায় ৫০ — তিব্বতীয় ধ্যান"], [51, "অধ্যায় ৫১ — জৈন ধ্যান"], [52, "অধ্যায় ৫২ — সুফি ধ্যান"], [53, "অধ্যায় ৫৩ — খ্রিষ্টীয় ধ্যান"], [54, "অধ্যায় ৫৪ — আধুনিক ধর্মনিরপেক্ষ ধ্যান"], [55, "অধ্যায় ৫৫ — বিশ্বধ্যান পদ্ধতির তুলনামূলক অধ্যয়ন"]]], ["নবম খণ্ড — তন্ত্র ও গুপ্তদর্শন", [[56, "অধ্যায় ৫৬ — তন্ত্রের ইতিহাস"], [57, "অধ্যায় ৫৭ — তান্ত্রিক সম্প্রদায়"], [58, "অধ্যায় ৫৮ — শিব ও শক্তি"], [59, "অধ্যায় ৫৯ — মন্ত্র, যন্ত্র ও তন্ত্র"], [60, "অধ্যায় ৬০ — সূক্ষ্মশরীর"], [61, "অধ্যায় ৬১ — কুণ্ডলিনী"], [62, "অধ্যায় ৬২ — চক্রতত্ত্ব"], [63, "অধ্যায় ৬৩ — তৃতীয় নয়ন"], [64, "অধ্যায় ৬৪ — শব্দব্রহ্ম"], [65, "অধ্যায় ৬৫ — দশমহাবিদ্যা"], [66, "অধ্যায় ৬৬ — কালী ও মহাকালের দর্শন"], [67, "অধ্যায় ৬৭ — ভৈরব ও ভৈরবী"], [68, "অধ্যায় ৬৮ — যোগিনী ও রহস্যময় নারীশক্তি"], [69, "অধ্যায় ৬৯ — শ্রীযন্ত্র ও পবিত্র জ্যামিতি"], [70, "অধ্যায় ৭০ — তন্ত্র ও চীনা অন্তঃরসায়ন"]]], ["দশম খণ্ড — অলৌকিকতা ও নিষিদ্ধ জ্ঞানের ইতিহাস", [[71, "অধ্যায় ৭১ — রহস্যবাদ ও গুপ্তবিদ্যা"], [72, "অধ্যায় ৭২ — পঞ্চমকার"], [73, "অধ্যায় ৭৩ — শ্মশানসাধনার ইতিহাস"], [74, "অধ্যায় ৭৪ — তান্ত্রিক ষট্কর্ম"], [75, "অধ্যায় ৭৫ — অষ্টসিদ্ধি"], [76, "অধ্যায় ৭৬ — অতীন্দ্রিয় ক্ষমতার দাবি"], [77, "অধ্যায় ৭৭ — দেহাতীত অভিজ্ঞতা"], [78, "অধ্যায় ৭৮ — স্বপ্ন ও গুপ্তচেতনা"], [79, "অধ্যায় ৭৯ — মৃত্যু ও পরলোক"], [80, "অধ্যায় ৮০ — রহস্যময় সময় ও স্থান"], [81, "অধ্যায় ৮১ — বাংলার গুপ্তসাধনা"], [82, "অধ্যায় ৮২ — বঙ্গদেশের সাধক ও সাধিকা"], [83, "অধ্যায় ৮৩ — বাংলার অতিপ্রাকৃত লোককথা"], [84, "অধ্যায় ৮৪ — বিশ্বসভ্যতার গুপ্তবিদ্যা"], [85, "অধ্যায় ৮৫ — অলৌকিকতা ও বিজ্ঞান"]]], ["একাদশ খণ্ড — কামসূত্র ও জীবনযাপনের শিল্প", [[86, "অধ্যায় ৮৬ — কামশাস্ত্রের উৎপত্তি"], [87, "অধ্যায় ৮৭ — কামসূত্রের সাত অধিকরণ"], [88, "অধ্যায় ৮৮ — কামসূত্রের চৌষট্টি কলা"], [89, "অধ্যায় ৮৯ — নাগরিকের আদর্শ জীবন"], [90, "অধ্যায় ৯০ — সৌন্দর্যের দর্শন"], [91, "অধ্যায় ৯১ — আকর্ষণের মনোবিজ্ঞান"], [92, "অধ্যায় ৯২ — প্রেমালাপের শিল্প"], [93, "অধ্যায় ৯৩ — প্রাপ্তবয়স্কদের অন্তরঙ্গতার দর্শন"], [94, "অধ্যায় ৯৪ — কামসূত্র ও তন্ত্র"], [95, "অধ্যায় ৯৫ — কামসূত্র ও ধ্যান"], [96, "অধ্যায় ৯৬ — কামসূত্র ও বার্ধক্য"], [97, "অধ্যায় ৯৭ — কামসূত্রের উদ্যানগমন"]]], ["দ্বাদশ খণ্ড — দেবপ্রেম, পুরাণ ও মঙ্গলকাব্য", [[98, "অধ্যায় ৯৮ — দেবতাদের মানবিক জীবন"], [99, "অধ্যায় ৯৯ — মঙ্গলকাব্যের প্রধান ধারা"], [100, "অধ্যায় ১০০ — শিব ও সতীর প্রেম"], [101, "অধ্যায় ১০১ — শিব ও পার্বতীর প্রেম"], [102, "অধ্যায় ১০২ — হরপার্বতীর বিবাহলীলা"], [103, "অধ্যায় ১০৩ — কৈলাসের প্রেমকুঞ্জ"], [104, "অধ্যায় ১০৪ — হরগৌরীর দাম্পত্য কলহ"], [105, "অধ্যায় ১০৫ — শিবায়নের লোকজ শিব"], [106, "অধ্যায় ১০৬ — শিব, গঙ্গা ও গৌরী"], [107, "অধ্যায় ১০৭ — মনসার জন্ম ও পদ্মবন"], [108, "অধ্যায় ১০৮ — মনসা ও চণ্ডীর সংঘাত"], [109, "অধ্যায় ১০৯ — মনসা ও জরৎকারু"], [110, "অধ্যায় ১১০ — বেহুলা ও লখিন্দর"], [111, "অধ্যায় ১১১ — দেবসভার নৃত্য ও বিনোদন"], [112, "অধ্যায় ১১২ — চণ্ডী ও কালকেতু"], [113, "অধ্যায় ১১৩ — ফুল্লরার বারোমাস্যা"], [114, "অধ্যায় ১১৪ — ধনপতি, লহনা ও খুল্লনা"], [115, "অধ্যায় ১১৫ — কমলে-কামিনীর রহস্য"], [116, "অধ্যায় ১১৬ — অন্নদামঙ্গলের দেবলীলা"], [117, "অধ্যায় ১১৭ — বিদ্যাসুন্দরের প্রেমকাহিনি"], [118, "অধ্যায় ১১৮ — হীরা মালিনী ও প্রেমের পুষ্পোদ্যান"], [119, "অধ্যায় ১১৯ — রাধাকৃষ্ণের রাসলীলা"], [120, "অধ্যায় ১২০ — গীতগোবিন্দ ও বৈষ্ণব প্রেম"], [121, "অধ্যায় ১২১ — অষ্টনায়িকা"], [122, "অধ্যায় ১২২ — নবরসের দর্শন"], [123, "অধ্যায় ১২৩ — দেবপ্রেম ও মানবপ্রেমের তুলনা"]]], ["ত্রয়োদশ খণ্ড — ট্যাবু ও সামাজিক শর্তায়ন", [[124, "অধ্যায় ১২৪ — ট্যাবুর উৎপত্তি"], [125, "অধ্যায় ১২৫ — শরীরের ট্যাবু"], [126, "অধ্যায় ১২৬ — যৌনতার ট্যাবু"], [127, "অধ্যায় ১২৭ — নারীর সামাজিক ট্যাবু"], [128, "অধ্যায় ১২৮ — পুরুষের সামাজিক ট্যাবু"], [129, "অধ্যায় ১২৯ — বার্ধক্যের ট্যাবু"], [130, "অধ্যায় ১৩০ — বয়সের ব্যবধানের ট্যাবু"], [131, "অধ্যায় ১৩১ — স্পর্শ ও সান্নিধ্যের ট্যাবু"], [132, "অধ্যায় ১৩২ — ধর্মীয় ট্যাবু"], [133, "অধ্যায় ১৩৩ — বর্ণ, জাতপাত ও সামাজিক পরিচয়"], [134, "অধ্যায় ১৩৪ — অর্থ ও নির্ভরশীলতার ট্যাবু"], [135, "অধ্যায় ১৩৫ — গোপন আকাঙ্ক্ষা ও ছায়াসত্তা"], [136, "অধ্যায় ১৩৬ — ট্যাবুর তুলনামূলক বিশ্বদর্শন"], [137, "অধ্যায় ১৩৭ — সামাজিক শর্তায়ন থেকে স্বাধীন চিন্তা"]]], ["চতুর্দশ খণ্ড — প্রেম, বন্ধুত্ব ও মানবিক সান্নিধ্য", [[138, "অধ্যায় ১৩৮ — মানুষ কেন সঙ্গী খোঁজে?"], [139, "অধ্যায় ১৩৯ — ভালোবাসার বিভিন্ন রূপ"], [140, "অধ্যায় ১৪০ — বন্ধুত্বের দর্শন"], [141, "অধ্যায় ১৪১ — কথোপকথনের শিল্প"], [142, "অধ্যায় ১৪২ — যুগল ধ্যান"], [143, "অধ্যায় ১৪৩ — দুজন মানুষের নীরবতা"], [144, "অধ্যায় ১৪৪ — মানবিক উষ্ণতা"], [145, "অধ্যায় ১৪৫ — নারী ও পুরুষের বন্ধুত্ব"], [146, "অধ্যায় ১৪৬ — আন্তঃপ্রজন্মের সম্পর্ক"], [147, "অধ্যায় ১৪৭ — বিচ্ছেদ ও পুনর্মিলন"]]], ["পঞ্চদশ খণ্ড — বার্ধক্য ও জীবনের দ্বিতীয় বসন্ত", [[148, "অধ্যায় ১৪৮ — বার্ধক্যের জীববিজ্ঞান"], [149, "অধ্যায় ১৪৯ — প্রবীণ নারীর জীবন"], [150, "অধ্যায় ১৫০ — প্রবীণ পুরুষের জীবন"], [151, "অধ্যায় ১৫১ — নিঃসঙ্গতার বিশ্বসংকট"], [152, "অধ্যায় ১৫২ — বয়স ও সৌন্দর্য"], [153, "অধ্যায় ১৫৩ — প্রবীণদের সক্রিয় জীবন"], [154, "অধ্যায় ১৫৪ — চিকিৎসা ও পুনর্বাসন"], [155, "অধ্যায় ১৫৫ — জীবনের শেষ পর্যায়ের দর্শন"]]], ["ষোড়শ খণ্ড — প্রকৃতি, ঋতু ও ধ্যান", [[156, "অধ্যায় ১৫৬ — প্রকৃতির সঙ্গে মানুষের সম্পর্ক"], [157, "অধ্যায় ১৫৭ — পঞ্চমহাভূতের ধ্যান"], [158, "অধ্যায় ১৫৮ — সূর্য, চন্দ্র ও নক্ষত্র"], [159, "অধ্যায় ১৫৯ — বৃষ্টি ও বর্ষার ধ্যান"], [160, "অধ্যায় ১৬০ — শীতকালীন ধ্যান"], [161, "অধ্যায় ১৬১ — বসন্ত ও প্রেম"], [162, "অধ্যায় ১৬২ — বনস্নান ও উদ্যানচর্চা"]]], ["সপ্তদশ খণ্ড — উদ্যানসভ্যতার ইতিহাস", [[163, "অধ্যায় ১৬৩ — প্রাচীন ভারতীয় উদ্যান"], [164, "অধ্যায় ১৬৪ — পৌরাণিক উদ্যান"], [165, "অধ্যায় ১৬৫ — পারস্যের স্বর্গোদ্যান"], [166, "অধ্যায় ১৬৬ — বাদশাহি চারবাগ"], [167, "অধ্যায় ১৬৭ — বাবরের বাগান"], [168, "অধ্যায় ১৬৮ — আকবরের রাজকীয় অবসর"], [169, "অধ্যায় ১৬৯ — জাহাঙ্গীর ও নূরজাহান"], [170, "অধ্যায় ১৭০ — শাহজাহানের প্রেমের স্থাপত্য"], [171, "অধ্যায় ১৭১ — বাদশাহি মেহফিল"], [172, "অধ্যায় ১৭২ — হারেম ও জেনানা উদ্যান"], [173, "অধ্যায় ১৭৩ — বাংলার রাজবাগান"], [174, "অধ্যায় ১৭৪ — বাংলার জমিদারবাড়ি ও জলসাঘর"], [175, "অধ্যায় ১৭৫ — চীনা ধ্যান উদ্যান"], [176, "অধ্যায় ১৭৬ — জাপানি জেন উদ্যান"], [177, "অধ্যায় ১৭৭ — গ্রিক ও রোমান দার্শনিক বাগান"], [178, "অধ্যায় ১৭৮ — ইউরোপের রাজকীয় উদ্যান"], [179, "অধ্যায় ১৭৯ — আন্দালুসিয়ার প্রেমোদ্যান"]]], ["অষ্টাদশ খণ্ড — আনন্দকাননের নকশা", [[180, "অধ্যায় ১৮০ — পঞ্চেন্দ্রিয়ের বাগান"], [181, "অধ্যায় ১৮১ — সুগন্ধি ও পুষ্পোদ্যান"], [182, "অধ্যায় ১৮২ — চন্দ্রালোকের বাগান"], [183, "অধ্যায় ১৮৩ — শীতকালীন উষ্ণতার বাগান"], [184, "অধ্যায় ১৮৪ — তান্ত্রিক ধ্যান উদ্যান"], [185, "অধ্যায় ১৮৫ — কৈলাস প্রেমোদ্যান"], [186, "অধ্যায় ১৮৬ — মনসার পদ্মবন"], [187, "অধ্যায় ১৮৭ — চণ্ডীর মায়াবন"], [188, "অধ্যায় ১৮৮ — বিদ্যাসুন্দরের প্রমোদকানন"], [189, "অধ্যায় ১৮৯ — বৃন্দাবন ও রাসমণ্ডল"], [190, "অধ্যায় ১৯০ — প্রেম ও বন্ধুত্বের বাগান"], [191, "অধ্যায় ১৯১ — বিশেষায়িত বাগান"], [192, "অধ্যায় ১৯২ — আনন্দকাননের স্থাপত্য মহাপরিকল্পনা"]]], ["ঊনবিংশ খণ্ড — আনন্দকাননের জীবনপদ্ধতি", [[193, "অধ্যায় ১৯৩ — দিনের সাতটি অনুশীলন"], [194, "অধ্যায় ১৯৪ — এক ঘণ্টার সমন্বিত ধ্যান"], [195, "অধ্যায় ১৯৫ — বারো মাসের আনন্দকানন"], [196, "অধ্যায় ১৯৬ — চৌষট্টি কলার আধুনিক শিক্ষাকেন্দ্র"], [197, "অধ্যায় ১৯৭ — বন্ধুত্ব চক্র ও পাঠচক্র"], [198, "অধ্যায় ১৯৮ — আনন্দকাননের অর্থনীতি"], [199, "অধ্যায় ১৯৯ — নৈতিকতা ও মানবিক নিরাপত্তা"]]], ["বিংশ খণ্ড — ভবিষ্যৎ, কৃত্রিম চেতনা ও বিশ্বমানবতা", [[200, "অধ্যায় ২০০ — নন্দী ও কৃত্রিম বুদ্ধিমত্তা"], [201, "অধ্যায় ২০১ — যন্ত্র কি ধ্যান করতে পারে?"], [202, "অধ্যায় ২০২ — প্রযুক্তি ও ভবিষ্যতের আনন্দকানন"], [203, "অধ্যায় ২০৩ — বিশ্বব্যাপী বন্ধুত্ব আন্দোলন"], [204, "অধ্যায় ২০৪ — সময়ই মানুষের সবচেয়ে মূল্যবান উপহার"], [205, "অধ্যায় ২০৫ — আনন্দকাননের বৈশ্বিক ইশতেহার"]]]]
+const books=catalogData.map(([title,chapters],i)=>({id:i+1,title,parts:chapters.map(([id,title])=>({id,title,md:'',pages:1,price:id===1?100:null}))}))
 let book=books[0],page=0,selection=[],memory=new Set()
 const key=c=>'ananda-demo:'+lang+':'+book.id+':'+c.id
 function paid(c){try{return memory.has(key(c))||localStorage.getItem(key(c))==='yes'}catch{return memory.has(key(c))}}
@@ -43,10 +38,10 @@ function render(html,label,reading=false){
  $('next').textContent=reading?'পরের পাতা →':'প্রচ্ছদ →'
  window.scrollTo(0,0)
 }
-function catalog(){render('<small>আনন্দ কানন / সংগ্রহ</small><h1>বই বেছে নিন</h1><div class="grid">'+books.map((b,i)=>`<button onclick="book=books[${i}];show(4)">${b.title}</button>`).join('')+'</div>শুধু বই ১-এর প্রথম অধ্যায়ে নমুনা আছে।','পাঠাগার')}
+function catalog(){render('<small>আনন্দকানন / সংগ্রহ</small><h1>খণ্ড বেছে নিন</h1><div class="grid">'+books.map((b,i)=>`<button onclick="book=books[${i}];show(4)">${b.title}</button>`).join('')+'</div>','পাঠাগার')}
 function markdown(c){
  const article=document.createElement('article')
- for(const s of c.md.split(/\n\s*\n/)){
+ if(c.md)for(const s of c.md.split(/\n\s*\n/)){
  const el=document.createElement(s.startsWith('# ')?'h1':'p')
  el.textContent=s.replace(/^# /,'');article.append(el)}
  const scene=document.createElement('figure')
@@ -59,10 +54,10 @@ function show(n){
  const labels=['প্রচ্ছদ','প্রকাশক','উৎসর্গ','ফাঁকা পাতা','সূচিপত্র']
  let html=''
  if(n===1||n===2)html=`<div class="center"><h1>${labels[n]}</h1><p>[পরে যুক্ত হবে]</p></div>`
- if(n===4)html=`<small>${book.title} / নাম পরে যুক্ত হবে</small><h1>সূচিপত্র</h1><button onclick="show(0)">প্রচ্ছদ</button> <button onclick="show(1)">প্রকাশক</button> <button onclick="show(2)">উৎসর্গ</button>`+book.parts.map((c,i)=>`<div class="row">${c.title}<button onclick="show(${5+i})">${!c.md?'শীঘ্রই':paid(c)?'পড়ুন':'নমুনা · ৳'+bn(c.price)}</button></div>`).join('')+'<p><button onclick="order()">অংশ বাছাই ও মুদ্রণ</button></p>'
+ if(n===4)html=`<small>${book.title}</small><h1>সূচিপত্র</h1><button onclick="show(0)">প্রচ্ছদ</button> <button onclick="show(1)">প্রকাশক</button> <button onclick="show(2)">উৎসর্গ</button>`+book.parts.map((c,i)=>`<div class="row">${c.title}<button onclick="show(${5+i})">${paid(c)?'পড়ুন':c.price?'নমুনা · ৳'+bn(c.price):'ডেমো'}</button></div>`).join('')+'<p><button onclick="order()">অংশ বাছাই ও মুদ্রণ</button></p>'
  const c=book.parts[n-5]
- if(c)html=!c.md?`<h1>${c.title}</h1>লেখা পরে যুক্ত হবে।`:paid(c)?markdown(c)+'<aside><button onclick="print()">PDF / প্রিন্ট</button> <button onclick="order()">পেপারব্যাক</button> <button onclick="resetDemo()">ডেমো আবার দেখুন</button></aside>':
- `<small>${book.title} / ${c.title}</small><h1>নমুনা মূল্য ৳${bn(c.price)}</h1>
+ if(c)html=paid(c)?markdown(c)+'<aside><button onclick="print()">PDF / প্রিন্ট</button> <button onclick="order()">পেপারব্যাক</button> <button onclick="resetDemo()">ডেমো আবার দেখুন</button></aside>':
+ `<small>${book.title} / ${c.title}</small><h1>${c.price?'নমুনা মূল্য ৳'+bn(c.price):'ডেমো'}</h1>
  শুধু এই অধ্যায়ের জন্য একটি মাধ্যম বেছে নিন।
  <aside>${methods[lang].map((m,i)=>`<label><input type="radio" name="method" ${i?'':'checked'}> ${m} — ডেমো</label>`).join('')}</aside>
  <p>কোনো টাকা পাঠাবেন না। এটি শুধু পরীক্ষার জন্য। নিশ্চিত করলে এই ব্রাউজারে অধ্যায়টি খুলবে।</p>
@@ -79,13 +74,13 @@ function order(){
 function total(){
  const boxes=document.querySelectorAll('main input')
  selection=book.parts.filter((c,i)=>boxes[i].checked)
- const count=selection.reduce((v,c)=>v+c.pages,0),ready=count>0&&selection.every(c=>c.md&&paid(c))
- $('cost').textContent=bn(count)+' পৃষ্ঠা · ৳'+bn(count)+' + ডেলিভারি'+(ready?'':'। PDF পেতে কেবল প্রকাশিত ও আনলক করা অধ্যায় বাছুন।')
+ const count=selection.reduce((v,c)=>v+c.pages,0),ready=count>0&&selection.every(c=>paid(c))
+ $('cost').textContent=bn(count)+' পৃষ্ঠা · ৳'+bn(count)+' + ডেলিভারি'+(ready?'':'। PDF পেতে কেবল আনলক করা অধ্যায় বাছুন।')
  $('pdf').disabled=!ready
 }
-function preview(){if(selection.every(c=>c.md&&paid(c)))render(selection.map(markdown).join('')+'<button onclick="print()">PDF / প্রিন্ট</button>','প্রিভিউ')}
-const translations=`আনন্দ কানন|Ananda Kanan|אננדה קאנאן
-২০টি বই|20 books|20 ספרים
+function preview(){if(selection.every(c=>paid(c)))render(selection.map(markdown).join('')+'<button onclick="print()">PDF / প্রিন্ট</button>','প্রিভিউ')}
+const translations=`আনন্দকানন|Ananda Kanan|אננדה קאנאן
+২০টি খণ্ড|20 volumes|20 כרכים
 সূচিপত্র|Contents|תוכן עניינים
 মুদ্রণ|Print|הדפסה
 আগের পাতা|Previous|הקודם
@@ -94,8 +89,8 @@ const translations=`আনন্দ কানন|Ananda Kanan|אננדה קאנ�
 প্রকাশক|Publisher|הוצאה לאור
 উৎসর্গ|Dedication|הקדשה
 ফাঁকা পাতা|Blank page|עמוד ריק
-শুধু বই ১-এর প্রথম অধ্যায়ে নমুনা আছে।|Only book 1, chapter 1 has a sample.|הדוגמה זמינה רק בפרק הראשון של הספר הראשון.
-বই বেছে নিন|Choose a book|בחירת ספר
+|Only book 1, chapter 1 has a sample.|הדוגמה זמינה רק בפרק הראשון של הספר הראשון.
+খণ্ড বেছে নিন|Choose a volume|בחירת ספר
 পাঠাগার|Library|ספרייה
 নাম পরে যুক্ত হবে|Title pending|שם הספר יתווסף בהמשך
 লেখা পরে যুক্ত হবে।|Text coming soon.|הטקסט יתווסף בהמשך.
@@ -116,7 +111,7 @@ const translations=`আনন্দ কানন|Ananda Kanan|אננדה קאנ�
 নমুনা পৃষ্ঠাসংখ্যা|illustrative page counts|מספר עמודים לדוגמה
 প্রতি পৃষ্ঠা|Per page|לכל עמוד
 ডেলিভারি খরচ পরে নির্ধারিত হবে। কোনো অর্ডার পাঠানো হবে না।|Delivery cost pending. No order will be sent.|דמי המשלוח ייקבעו בהמשך. ההזמנה לא תישלח.
-। PDF পেতে কেবল প্রকাশিত ও আনলক করা অধ্যায় বাছুন।|. Select only published, unlocked chapters for PDF.|. לקובץ PDF בחרו רק פרקים שפורסמו ונפתחו.
+। PDF পেতে কেবল আনলক করা অধ্যায় বাছুন।|. Select only unlocked chapters for PDF.|. לקובץ PDF בחרו רק פרקים שנפתחו.
 ডেলিভারি|delivery|משלוח
 পৃষ্ঠা|pages|עמודים
 প্রিন্ট|Print|הדפסה
@@ -133,6 +128,7 @@ $('language').value=lang
 $('language').onchange=e=>{location.hash=e.target.value;location.reload()}
 function translate(s){
  if(lang==='bn')return s
+ if(catalogData.some(([v,cs])=>s.includes(v)||cs.some(([,c])=>s.includes(c))))return s
  for(const [bn,en,he] of translations)s=s.replaceAll(bn,lang==='he'?he:en)
  return s.replace(/[০-৯]/g,d=>d.charCodeAt(0)-2534).replace(/[←→]/g,a=>lang==='he'?(a==='←'?'→':'←'):a)
 }
