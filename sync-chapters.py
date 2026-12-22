@@ -15,13 +15,27 @@ html = index.read_text(encoding="utf-8-sig")
 catalog = json.loads(re.search(r"^const catalogData=(.+)$", html, re.M)[1])
 titles = {n: title for _, chapters in catalog for n, title in chapters}
 chapters = {}
+def section_titles(number, section):
+    rows = [s.strip() for s in section.splitlines() if s.strip() and not s.startswith(("#","---","|---"))]
+    numbered = [x for x in rows if re.match(r"^\d+\.\d+ ", x)]
+    if numbered:
+        return numbered
+    if rows[0].startswith("|"):
+        topics = [x.split("|")[1].strip() for x in rows[1:]]
+    elif rows[0].startswith("- "):
+        topics = [x.removeprefix("- ") for x in rows]
+    else:
+        text = re.sub(r" ও ([^,]+)$", r", \1", " ".join(rows).removesuffix("।"))
+        topics = [x.strip() for x in text.split(",") if x.strip()]
+    digits = str.maketrans("0123456789","০১২৩৪৫৬৭৮৯")
+    return [f"{number}.{i}".translate(digits)+" "+topic for i,topic in enumerate(topics,1)]
 for path in sorted(root.glob("chapter-*.md")):
     body = path.read_text(encoding="utf-8-sig").strip()
     if not body:
         continue
     number = int(path.stem.split("-")[1])
     section = toc.split(f'<a id="chapter-{number}"></a>', 1)[1].split('[↑', 1)[0]
-    expected = [titles[number]] + re.findall(r"^(\d+\.\d+ [^\n]+?) *$", section, re.M)
+    expected = [titles[number]] + section_titles(number, section)
     actual = re.findall(r"^#{1,2} (.+)$", body, re.M)
     if expected != actual or number in chapters:
         raise ValueError(f"Check chapter and headings in {path.name}: {actual} vs {expected}")

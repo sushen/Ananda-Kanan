@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="bn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>আনন্দকানন · প্রচারপত্র</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7f2;color:#202d29;font:17px/1.8 "Aptos","Nirmala UI","Segoe UI",sans-serif}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:11px 6vw;background:#172b27;color:#c9df85}
+a{color:inherit;text-underline-offset:4px}
+main{max-width:60rem;margin:auto;padding:clamp(18px,5vw,64px)}
+h1,h2{font:500 clamp(36px,6vw,64px)/1.4 Georgia,"Noto Serif Bengali","Nirmala UI",serif;color:#172b27;margin:8px 0 24px}
+h2{font-size:26px;margin:0}
+small{color:#90503c;font-weight:600;letter-spacing:.08em}
+button,footer a{background:#23443b;color:#fffefa;border:1px solid #476459;border-radius:6px;font:600 15px/1.5 inherit;font-family:inherit;font-size:15px;padding:10px 17px;cursor:pointer}
+button:hover,footer a:hover{background:#32594e}
+header button{color:inherit;background:transparent}
+#campaign-post{white-space:pre-wrap;overflow-wrap:anywhere;background:#fffefa;padding:clamp(17px,4vw,34px);border:1px solid #dedfd6;border-inline-start:4px solid #ad5947;margin-top:15px;border-radius:4px;user-select:text}
+#campaign-status{min-height:2em;color:#23443b;font-size:15px;margin:5px 0 18px}
+section+section{border-top:1px solid #dedfd6;padding-top:22px}
+#empty{color:#58655e;margin:5px 0}
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9rem),1fr));gap:16px}
+.posters img{width:100%;display:block}
+dialog{width:min(92vw,60rem);border:none;background:#f8f7f2;border-radius:10px}
+dialog::backdrop{background:#091410dc}
+#view img{display:block;max-width:100%;max-height:65vh;margin:14px auto}
+@media(max-width:480px){h2{font-size:21px}button{padding:9px 12px}.row{gap:6px}}
+</style>
+<header><a id="back" href="index.html">← বইয়ে ফিরুন</a><button id="language">English</button></header>
+<main>
+<small id="credit"></small>
+<h1 id="heading"></h1>
+<section>
+<div class="row"><h2 id="postLabel"></h2><button id="copy-campaign-post"></button></div>
+<div id="campaign-post"></div>
+<div role="status" id="campaign-status"></div>
+</section>
+<section><h2 id="gallery"></h2><p id="empty"></p><div class="posters"></div></section>
+</main>
+<dialog id="preview" aria-labelledby="image-title">
+<h2 id="image-title"></h2><div id="view"></div>
+<footer><button id="prev"></button><button id="next"></button><a id="download" download></a><button id="close" autofocus></button></footer>
+</dialog>
+<script>
+const $=id=>document.getElementById(id)
+const posts={
+bn:`দরজায় টোকা দিলে ভেতর থেকে কেউ জিজ্ঞেস করেন, ‘কে?’
+আমরা বলি, ‘আমি।’ ওপাশের মানুষটি গলা চিনে দরজা খুলে দেন।
+
+কিন্তু নিজেকেই যদি জিজ্ঞেস করি, ‘আমি কে?’
+
+এই প্রশ্ন দিয়ে শুরু সুশেন বিশ্বাস (সু)-এর আনন্দকানন। কখনও শৈশবের বাড়ির দরজায়, কখনও নদীর ঘাটে, কখনও গানের খাতায় দম নেওয়ার ছোট্ট দাগটিতে এসে ধরা দেয় শরীর, স্মৃতি আর মনের সম্পর্ক।
+
+২০ খণ্ডের এই গ্রন্থের সূচিতে আছে ধ্যান, যোগ, প্রেম, প্রকৃতি ও জীবনযাপনের শিল্প। কোন প্রশ্নটি আপনাকে সবচেয়ে বেশি ভাবায়? সূচি থেকে সেখানেই শুরু করতে পারেন।
+
+বাংলা সংস্করণে প্রতি খণ্ড ১৫০ টাকা।
+https://sushen.github.io/Ananda-Kanan/
+
+#আনন্দকানন #বাংলাবই #আত্মজিজ্ঞাসা`,
+en:`Someone knocks. “Who is it?”
+“It’s me.” A familiar voice is enough to open the door.
+
+But what if you’re the one asking yourself, “Who am I?”
+
+That’s where Ananda Kanan by Sushen Biswas (Su) begins. A childhood doorway, a river crossing and a singer’s pencil marks for breath become ways to explore memory, the body and the mind.
+
+The twenty-volume outline ranges from meditation and yoga to love, nature and the art of everyday living. Browse the contents and start with the question that stays with you.
+
+Written in Bengali. BDT 150 per volume for the Bengali edition.
+https://sushen.github.io/Ananda-Kanan/
+
+#AnandaKanan #BengaliBooks #আনন্দকানন`
+}
+let lang='bn',index=0
+const dialog=$('preview'),post=$('campaign-post'),statusBox=$('campaign-status')
+// Later, add local files here as objects with src, bn and en fields.
+const posters=[]
+function render(){
+ const bn=lang==='bn'
+ document.documentElement.lang=lang
+ const labels={back:['← বইয়ে ফিরুন','← Back to book'],language:['English','বাংলা'],credit:['সুশেন বিশ্বাস (সু)','Sushen Biswas (Su)'],heading:['আনন্দকানন · প্রচারপত্র','Ananda Kanan · Campaign'],postLabel:['ফেসবুক পোস্ট','Facebook post'],'copy-campaign-post':['পোস্ট কপি করুন','Copy post'],gallery:['গ্যালারি','Gallery'],empty:['গ্যালারিতে এখনও কোনো ছবি নেই।','The gallery is empty.'],prev:['আগের ছবি','Previous'],next:['পরের ছবি','Next'],download:['মূল ফাইল ডাউনলোড করুন','Download original'],close:['বন্ধ করুন','Close']}
+ for(const [id,pair] of Object.entries(labels))$(id).textContent=pair[bn?0:1]
+ document.title=$('heading').textContent
+ $('back').href=bn?'index.html':'index.html#en'
+ statusBox.textContent=''
+ post.textContent=posts[lang]
+ $('empty').hidden=posters.length>0
+ document.querySelector('.posters').replaceChildren(...posters.map((item,i)=>{
+  const button=document.createElement('button'),img=new Image()
+  img.src=item.src;img.alt=item[lang];button.append(img,item[lang])
+  button.setAttribute('aria-haspopup','dialog');button.onclick=()=>show(i)
+  return button
+ }))
+}
+function show(i){
+ if(!posters.length)return
+ index=(i+posters.length)%posters.length
+ const item=posters[index],img=new Image()
+ img.src=item.src;img.alt=item[lang]
+ $('image-title').textContent=(index+1)+' / '+posters.length+' · '+img.alt
+ $('view').replaceChildren(img);$('download').href=item.src
+ if(!dialog.open)dialog.showModal()
+}
+$('prev').onclick=()=>show(index-1)
+$('next').onclick=()=>show(index+1)
+$('close').onclick=()=>dialog.close()
+dialog.onkeydown=e=>{if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1)}
+$('language').onclick=()=>{lang=lang==='bn'?'en':'bn';render()}
+$('copy-campaign-post').onclick=async()=>{
+ const original=lang
+ let ok=false
+ try{await navigator.clipboard.writeText(post.textContent);ok=true}
+ catch{
+  if(lang!==original)return
+  const selection=getSelection(),range=document.createRange()
+  range.selectNodeContents(post);selection.removeAllRanges();selection.addRange(range)
+  try{ok=document.execCommand('copy')}catch{}
+  if(ok)selection.removeAllRanges()
+ }
+ if(lang===original)statusBox.textContent=ok?(lang==='bn'?'পোস্ট কপি হয়েছে।':'Post copied.'):(lang==='bn'?'লেখাটি নির্বাচন করা হয়েছে। কপি অপশন ব্যবহার করুন।':'Post selected. Use Copy on your device.')
+}
+render()
+</script></html>
