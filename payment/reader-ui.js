@@ -53,14 +53,15 @@ function paymentUI(volume){
    if(!form.isConnected)return
    output.textContent=''
    if(result.error){output.textContent=result.error;return}
+   const welcome=result.linked===true?'স্বাগতম! আপনার আগের ব্যালেন্স এই ব্রাউজারে যুক্ত হয়েছে। ':''
    if(result.chapters){
     for(const c of volume.parts)if(result.chapters[c.id])c.md=result.chapters[c.id]
     field.value='';remember()
     if(book===volume&&volume.parts[page-3]?.md){
      show(page)
-     if(Number.isInteger(result.balance)){
+     if(Number.isInteger(result.balance)||welcome){
       const note=document.createElement('p')
-      note.textContent='খণ্ডটি খোলা হয়েছে। অবশিষ্ট ব্যালেন্স '+money(result.balance)
+      note.textContent=welcome+'খণ্ডটি খোলা হয়েছে। অবশিষ্ট ব্যালেন্স '+money(result.balance)
       document.querySelector('article.prose')?.before(note)
      }
     }
@@ -74,7 +75,7 @@ function paymentUI(volume){
     useCredit=ready&&result.due===0
     el('.paymentInstructions').hidden=useCredit||!ready
     el('.transfer').hidden=useCredit
-    el('.credit').textContent=ready?'ব্যালেন্স '+money(result.balance)+' · আর দিতে হবে '+money(result.due):'ব্যালেন্স যাচাই করা যাচ্ছে না। টাকা পাঠাবেন না।'
+    el('.credit').textContent=welcome+(ready?'ব্যালেন্স '+money(result.balance)+' · আর দিতে হবে '+money(result.due):'ব্যালেন্স যাচাই করা যাচ্ছে না। টাকা পাঠাবেন না।')
     el('.checkout button').textContent=useCredit?'ব্যালেন্স থেকে ১৫০ টাকা দিয়ে খণ্ড খুলুন →':'যাচাই করে খণ্ড খুলুন →'
     if(ready)el('.due').textContent=money(result.due)
     if(payload&&ready&&!useCredit)field.focus()

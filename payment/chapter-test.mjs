@@ -77,8 +77,8 @@ export function paymentHandler(file){
   const data=await verify(ticket,cookie,resume||profile||spend?'':id,{volume,profile:resume?undefined:profile,spend:!resume&&spend===true})
   if(data.volume!==volume)return send({error:'তথ্য যাচাই করা যায়নি। আবার টাকা পাঠাবেন না।'})
   if(data.duplicate)return send({error:'এই TrxID আগে জমা হয়েছে। লেখকের সঙ্গে যোগাযোগ করুন। আবার টাকা পাঠাবেন না।'})
-  if(data.matched===true)return send({chapters:chapters(volume),balance:data.balance})
-  send({pending:data.pending===true,registered:data.registered===true,balance:data.balance,due:data.due})
+  if(data.matched===true)return send({chapters:chapters(volume),balance:data.balance,...(data.linked===true?{linked:true}:{})})
+  send({pending:data.pending===true,registered:data.registered===true,balance:data.balance,due:data.due,...(data.linked===true?{linked:true}:{})})
  }catch{send({error:'সংযোগ পাওয়া যায়নি। আবার চেষ্টা করুন।'})}
 }
 }
