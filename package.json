@@ -1,1 +1,1 @@
-{"name":"ananda-kanan-author","private":true,"scripts":{"start":"node server.mjs","test":"node writer.test.mjs"},"engines":{"node":">=20.12"}}
+{"name":"ananda-kanan-author","private":true,"scripts":{"start":"node server.mjs","reader":"node reader-server.mjs","test":"node writer.test.mjs"},"engines":{"node":">=20.12"}}

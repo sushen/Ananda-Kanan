@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ananda-kanan-reader
+    runtime: node
+    plan: free
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: npm install
+    startCommand: node reader-server.mjs
+    envVars:
+      - key: READER_PAYMENT_TICKET
+        sync: false
+      - key: NODE_VERSION
+        value: "20"

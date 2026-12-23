@@ -1,0 +1,92 @@
+<style>
+#receipt{--leaf:#103f38;--accent:#ad185a;background:#fffdf8;color:#153832;border:1px solid #dfdbcd;border-radius:22px;overflow:hidden;box-shadow:0 16px 42px #203f3510;margin:12px 0 22px;font:16px/1.65 "Nirmala UI","Segoe UI",sans-serif}
+#receipt .cover{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(115deg,#0a302d,#18594c);padding:24px 7%;color:#fffbed}
+#receipt svg{position:absolute;right:-24px;bottom:-22px;width:min(31%,210px);z-index:-1;opacity:.68}
+#receipt .cover span{color:#f6d59a;font-size:14px;letter-spacing:.06em}
+#receipt h1{font:500 clamp(26px,3.5vw,40px)/1.45 var(--serif);margin:7px 0 0;color:inherit}
+#receipt .inner{padding:22px 7% 26px}
+/* Show the 680px square at (234,453), preserving the QR quiet zone. */
+#receipt .qr{position:relative;overflow:hidden;width:min(100%,204px);aspect-ratio:1;margin:0 auto 10px}
+#receipt .qr img{position:absolute;width:168.82353%;max-width:none;height:auto;left:-34.41176%;top:-66.61765%}
+#receipt .price{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #e9e1d5;padding-bottom:14px}
+#receipt .price b{font:600 26px/1.4 var(--serif)}
+#receipt .pay{color:var(--accent);font:700 20px "Segoe UI",sans-serif}
+#receipt p{margin:12px 0 16px;font-size:15px;color:#50665f}
+#receipt label{display:block;font-weight:600}
+#receipt input{display:block;width:100%;height:54px;border:1px solid #9baea6;background:white;color:#123932;font:18px "Segoe UI",sans-serif;letter-spacing:.04em;border-radius:10px;padding:0 15px;margin:7px 0;box-sizing:border-box}
+#receipt input:focus{outline:3px solid #c7e4d8;border-color:#246758}
+#receipt input[aria-invalid=true]{border-color:#a02540}
+#receipt .primary{width:100%;background:#10473e;color:white;font-weight:600;border-radius:10px;min-height:52px;margin-top:14px;padding:10px}
+#receipt .primary:hover{background:#216554}
+#receipt button:disabled{opacity:.78;cursor:wait}
+#receipt output{display:block;color:#24584b;font-size:15px}
+#receipt output:not(:empty){padding:10px 0}
+#receipt output.error{color:#a02540}
+#receipt .hint{font-size:14px;color:#526860}
+#receipt+.pass-choice{padding:0 0 16px;border-bottom:1px solid var(--rule)}
+.pass-choice summary{cursor:pointer;font-weight:600}
+@media(max-width:500px){#receipt svg{width:30%;opacity:.24}#receipt .inner{padding:17px}#receipt .cover{padding:20px}}
+@media print{#receipt,.pass-choice{display:none}}
+
+#receipt [hidden]{display:none}
+#receipt dialog{width:min(430px,94vw);max-height:92dvh;padding:0;border:0;border-radius:20px;background:#fffdf8;color:#143f35;box-shadow:0 24px 80px #04282155;text-align:left}
+#receipt dialog::backdrop{background:#062d28aa;backdrop-filter:blur(4px)}
+#receipt .profile{padding:22px;display:grid;gap:14px}
+#receipt dialog header{background:#103f38;color:#fffaf1;padding:22px;position:relative}
+#receipt dialog header small{color:#efd29a}
+#receipt dialog h2{color:inherit;margin:6px 0 0;font-size:24px}
+#receipt dialog .close{position:absolute;right:8px;top:8px;width:44px;height:44px;background:none;border:0;color:white;font-size:26px}
+#receipt dialog :is(input,select){width:100%;height:46px;font-size:16px;margin:5px 0 0;background:white;border:1px solid #a8bab0;border-radius:10px;color:#143f35;padding:0 12px}
+#receipt dialog .primary{margin:0}
+#receipt .profile small{font-size:14px;color:#526860;line-height:1.5}
+</style>
+<form id="receipt" novalidate dir="ltr">
+<div class="cover">
+<svg viewBox="0 0 220 220" fill="none" stroke="#edcf91" stroke-width="1.2" aria-hidden="true">
+<circle cx="110" cy="110" r="100" opacity=".4"/><circle cx="110" cy="110" r="91" opacity=".4"/>
+<g id="petals"><path d="M110 156 Q55 102 110 27 Q165 102 110 156Z M110 150 Q79 100 110 48 Q141 100 110 150Z M110 156V55"/></g>
+<use href="#petals" transform="rotate(32 110 156)"/><use href="#petals" transform="rotate(-32 110 156)"/>
+<use href="#petals" transform="rotate(63 110 156)"/><use href="#petals" transform="rotate(-63 110 156)"/>
+<path d="M24 162H196M56 171H164M89 180H131"/></svg>
+<span>আনন্দকানন · পাঠক নিবন্ধন</span>
+<h1 class="volume"></h1>
+</div>
+<div class="inner">
+<dialog aria-labelledby="profileTitle">
+<header><small class="volume"></small><h2 id="profileTitle">আপনার পরিচয় দিন</h2><button class="close" type="button" aria-label="বন্ধ করুন">×</button></header>
+<div class="profile">
+<label>নাম<input name="readerName" autocomplete="name" required maxlength="80" placeholder="আপনার পুরো নাম"></label>
+<label>মোবাইল নম্বর<input name="phone" autocomplete="tel" type="tel" inputmode="tel" required placeholder="01XXXXXXXXX"></label>
+<label>ঠিকানা বা এলাকা<input name="place" autocomplete="address-level2" required maxlength="100" placeholder="গ্রাম, শহর বা এলাকার নাম"></label>
+<small>পেমেন্ট যাচাই ও ভুল সংশোধনের জন্য আপনার তথ্য লেখকের ব্যক্তিগত Google Sheet-এ রাখা হবে।</small>
+<output aria-live="polite"></output>
+<button class="primary">পরবর্তী ধাপ · TrxID →</button>
+</div></dialog>
+<button type="button" class="primary start">পাঠকের তথ্য দিন →</button>
+<output class="notice" aria-live="polite"></output>
+<div class="checkout" hidden>
+<div class="price"><span class="pay">bKash</span><b>৳১৫০</b></div>
+<p class="credit"></p>
+<div class="paymentInstructions">
+<p>QR কোড স্ক্যান করতে না পারলে বিকাশে <strong dir="ltr">01725588360</strong> নম্বরে <strong class="due"></strong> পাঠান। আগে পাঠিয়ে থাকলে শুধু TrxID দিন।</p>
+<div class="qr">
+<img src="bkash-qr.jpg" alt="বিকাশ বাংলা QR কোড · 01725588360" width="1148" height="1820">
+</div>
+</div>
+<div class="transfer">
+<label for="trx">বিকাশ TrxID লিখুন বা পেস্ট করুন</label>
+<input id="trx" name="trx" placeholder="ABC123XY90" autocomplete="off" autocapitalize="characters" autocorrect="off" enterkeyhint="go" spellcheck="false" aria-describedby="hint receiptState"
+ onpaste="if(event.clipboardData&&!this.readOnly){
+  event.preventDefault()
+  const text=event.clipboardData.getData('text/plain').trim()
+  const id=text.match(/^[A-Z0-9]{5,32}$/i)?.[0] || text.match(/\bTrxID(?:\s*[:=-]\s*|\s+)([A-Z0-9]{5,32})\b/i)?.[1]
+  this.value=id?.toUpperCase() || ''
+  this.dispatchEvent(new Event('input'))
+  this.form.querySelector('#receiptState').textContent=id?'':'শুধু TrxID কপি করে পেস্ট করুন।'
+ }">
+<div class="hint" id="hint">বিকাশের SMS পেস্ট করলে শুধু TrxID বসবে। PIN বা OTP দেবেন না।</div>
+</div>
+<output id="receiptState" aria-live="polite"></output>
+<button class="primary">যাচাই করে খণ্ড খুলুন →</button>
+</div></div></form>
+

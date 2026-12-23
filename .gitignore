@@ -4,3 +4,10 @@
 /*.tmp
 /node_modules/
 /*.log
+node_modules/
+.env
+.env.*
+.author/
+*.tmp
+*.bak
+*.log

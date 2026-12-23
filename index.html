@@ -15,6 +15,12 @@ header{background:#0b2523;color:#fffae8;padding:12px 6vw;font-size:15px;border-b
 .brand{font:600 24px var(--serif);padding:0}
 .brand svg{width:34px;color:var(--gold)}
 nav button{padding:5px 10px}
+.reader-menu{position:relative;order:2}
+header .tools{margin-left:auto}
+.reader-menu summary{cursor:pointer;list-style:none;font:24px/1 sans-serif;padding:8px}
+.reader-menu summary::-webkit-details-marker{display:none}
+.reader-menu nav{position:absolute;right:0;top:100%;z-index:1000;display:grid;width:max-content;background:#123632;color:#fffbea;border-radius:12px;padding:12px;box-shadow:0 8px 24px #0003}
+.reader-menu nav>*{color:inherit;text-align:left;padding:8px 12px}
 .tools{gap:2px;direction:ltr}
 .tools button{padding:5px 9px;font-size:14px;color:#d3ded5}
 .tools [aria-pressed=true]{color:var(--gold);box-shadow:inset 0 -1px}
@@ -84,7 +90,12 @@ article{overflow-wrap:anywhere}
 @media print{.access{display:none}}
 </style>
 <header><button class="brand" onclick="show(0)"><svg viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 31Q6 18 20 3Q34 18 20 31ZM20 31Q4 31 2 12Q18 14 20 31Q36 31 38 12Q22 14 20 31Z"/></svg>আনন্দকানন</button>
-<nav><button onclick="catalog()">২০টি খণ্ড</button><button onclick="show(2)">সূচিপত্র</button><button onclick="show(1)">গ্রন্থপরিচয়</button></nav>
+<details class="reader-menu" onkeydown="if(event.key==='Escape')this.open=false">
+<summary aria-label="মেনু · Menu">☰</summary>
+<nav onclick="this.parentElement.open=false">
+<a href="campaign.html">প্রচারাভিযান · Campaign</a>
+<button onclick="catalog()">২০টি খণ্ড</button><button onclick="show(2)">সূচিপত্র</button><button onclick="show(1)">গ্রন্থপরিচয়</button></nav>
+</details>
 <div class="tools"><button id="theme" aria-label="Theme" onclick="document.body.classList.toggle('dark')">☾</button><button data-lang="bn">বাংলা</button><button data-lang="en">English</button><button data-lang="he">עברית</button></div></header>
 <section id="hero"><div class="spread">
 <svg dir="ltr" class="jacket" viewBox="0 0 440 660" role="img" aria-label="আনন্দকানন" xmlns="http://www.w3.org/2000/svg">

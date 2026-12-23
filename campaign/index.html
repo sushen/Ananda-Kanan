@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="bn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>আনন্দকানন · পাঠক মানচিত্র</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#193f36;font:17px/1.6 "Nirmala UI",sans-serif}
+header,section,.stats,li,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{background:#153d34;color:#fff9ea;padding:16px 6%;font-size:23px}small,footer{font-size:14px}
+main{max-width:1100px;margin:32px auto;padding:0 5%}article{width:40%}h1{font-size:clamp(32px,4vw,50px);line-height:1.3;margin:10px 0}
+figure{width:55%;margin:0;background:radial-gradient(#c9dcd2 1px,transparent 1px) 0 0/16px 16px,#edf4ee;border-radius:26px;text-align:center;padding:12px}
+svg{width:100%;max-height:62vh}path{fill:#c4dfcb;stroke:#80b29c;stroke-width:2}
+text{font:14px "Nirmala UI";text-anchor:middle;fill:#16392f}circle{fill:#195849;stroke:white;stroke-width:2}
+.active circle{fill:#bb502d}g{cursor:pointer}g:hover circle,g:focus circle{stroke:#f3bd46;stroke-width:4}
+.stats{border-block:1px solid #d2d9cb;padding:12px 0;margin:18px 0}b{font-size:30px;margin-right:6px}
+button,a,select{font:inherit;border:1px solid #a3bcae;background:white;color:inherit;padding:8px 14px;border-radius:10px;text-decoration:none;cursor:pointer}
+button:first-of-type,a{background:#195849;color:white}footer{margin-top:20px;flex-wrap:wrap}#detail{min-height:2em;font-weight:bold}#mode{color:#f7d394}
+@media(max-width:720px){section{flex-direction:column}figure{order:-1}article,figure{width:100%}main{margin:16px auto}header{font-size:19px}}
+</style>
+<header>আনন্দকানন <small id="mode"></small></header>
+<main><section><article>
+<small>বাংলাদেশ &nbsp; / &nbsp; পাঠক মানচিত্র</small>
+<h1>কোথায় আমাদের পাঠকেরা?</h1>
+<p>পেমেন্ট ফর্মে দেওয়া বিভাগ অনুযায়ী জমা পড়া ফর্মের সংখ্যা। একই পাঠক একাধিকবার ফর্ম জমা দিতে পারেন।</p>
+<div class="stats"><span><b id="total"></b>ফর্ম</span><span><b id="reach"></b>বিভাগ</span></div>
+<div id="demo" hidden>
+<label>নমুনা ফর্মের বিভাগ<br><select id="place"></select></label>
+<p><button id="add">যোগ করুন</button> <button id="clear">সব মুছুন</button></p>
+<small>সর্বোচ্চ ৫টি নমুনা। পাতা বন্ধ করলে মুছে যাবে।</small>
+</div>
+<a id="link" target="_blank" rel="noopener" hidden>পেমেন্ট ফর্ম খুলুন ↗</a>
+<p id="detail" aria-live="polite"></p>
+</article>
+<figure>
+<svg viewBox="0 0 400 470" aria-label="বাংলাদেশের প্রতীকী মানচিত্র">
+<path d="M55 12L88 38 118 26 138 65 126 100 149 128 230 137 272 132 311 142 358 137 338 180 314 203 285 205 275 235 302 291 331 270 356 398 335 385 337 454 309 413 300 358 262 310 250 332 232 308 220 347 191 375 172 363 153 381 134 367 110 383 95 346 88 281 67 246 85 218 25 185 42 150 76 144 80 119 39 97 22 68 54 64 35 35Z"/>
+<path style="fill:none;stroke:#edf4ee;stroke-width:5" d="M121 90Q114 181 166 225T220 340M54 206Q136 206 166 225M305 175Q228 175 217 248T239 320"/>
+<g id="pins"></g></svg>
+<figcaption><small>প্রতীকী মানচিত্র · বিভাগ বেছে নিন</small></figcaption>
+</figure></section>
+<footer>নাম ও ফোন নম্বর মানচিত্রে দেখানো হয় না। <span>ফর্ম জমা ≠ পেমেন্ট যাচাই</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const points=[['রংপুর',88,72],['রাজশাহী',82,169],['ময়মনসিংহ',196,158],['সিলেট',302,161],['ঢাকা',186,220],['খুলনা',123,285],['বরিশাল',190,315],['চট্টগ্রাম',300,302]]
+const bn=n=>n.toLocaleString('bn-BD')
+let counts=[1,0,0,1,2,0,0,1],selected=4
+function draw(){
+ const sum=counts.reduce((a,b)=>a+b,0)
+ $('total').textContent=bn(sum)
+ $('reach').textContent=bn(counts.filter(Boolean).length)
+ $('detail').textContent=points[selected][0]+' · '+bn(counts[selected])+'টি ফর্ম'
+ $('add').disabled=sum>=5
+ $('add').textContent=sum>=5?'৫টি পূর্ণ':'যোগ করুন'
+ $('pins').innerHTML=points.map(([name,x,y],i)=>`<g transform="translate(${x} ${y})" tabindex="0" role="button" class="${selected===i?'active':''}"><circle r="${counts[i]?19:13}" opacity="${counts[i]?1:.55}"/><text y="5" style="fill:white">${bn(counts[i])}</text><text y="36">${name}</text></g>`).join('')
+ Array.from($('pins').children).forEach((pin,i)=>{
+ pin.onclick=()=>{selected=i;draw();$('pins').children[i].focus()}
+ pin.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();pin.onclick()}}
+ })
+}
+if(location.protocol==='file:' || ['localhost','127.0.0.1'].includes(location.hostname)){
+ $('mode').textContent='স্থানীয় নমুনা'
+ $('demo').hidden=false
+ points.forEach(([name])=>$('place').add(new Option(name)))
+ $('clear').onclick=()=>{counts.fill(0);draw()}
+ $('add').onclick=()=>{selected=$('place').selectedIndex;counts[selected]++;draw()}
+ draw()
+}else if(window.google?.script?.run){
+ $('mode').textContent='লোড হচ্ছে…'
+ function refresh(){
+ google.script.run.withFailureHandler(()=>{$('mode').textContent='আপডেট ব্যর্থ'}).withSuccessHandler(data=>{
+ counts=data.counts
+ $('link').href=data.url
+ $('link').hidden=false
+ $('mode').textContent='ফর্ম জমা · '+new Date().toLocaleTimeString('bn-BD')
+ draw()
+ }).registrations()
+ }
+ refresh();setInterval(refresh,60000)
+}else $('mode').textContent='Google Form সংযুক্ত নেই'
+</script>
+</html>

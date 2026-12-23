@@ -1,5 +1,7 @@
 # Local reader
 
+Run `npm run reader` and open http://127.0.0.1:4174/. Stop with Ctrl+C. Refresh after a rebuild. The author workspace runs independently with `npm start` at http://127.0.0.1:4173/.
+
 Double-click index.html. Keep usdt-qr.png beside it. The reading text is Bengali in all three interfaces. The separate author-reader.html remains an unencrypted local copy and is included in Git.
 
 ## Manual sales
