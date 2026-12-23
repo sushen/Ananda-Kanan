@@ -10,5 +10,9 @@ services:
     envVars:
       - key: READER_PAYMENT_TICKET
         sync: false
+      - key: CAMPAIGN_LOCATIONS_URL
+        sync: false
+      - key: CAMPAIGN_LOCATIONS_TOKEN
+        sync: false
       - key: NODE_VERSION
         value: "20"

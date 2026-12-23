@@ -4,41 +4,143 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>আনন্দকানন · প্রচারপত্র</title>
 <style>
+:root{--teal:#172b27;--deep:#23443b;--paper:#f8f7f2;--card:#fffefa;--terra:#ad5947;--sage:#c9df85;--line:#dedfd6;--muted:#58655e;--serif:Georgia,"Noto Serif Bengali","Nirmala UI",serif}
 *{box-sizing:border-box}
-body{margin:0;background:#f8f7f2;color:#202d29;font:17px/1.8 "Aptos","Nirmala UI","Segoe UI",sans-serif}
-header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header{padding:11px 6vw;background:#172b27;color:#c9df85}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:#202d29;font:17px/1.8 "Aptos","Nirmala UI","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-underline-offset:4px}
-main{max-width:60rem;margin:auto;padding:clamp(18px,5vw,64px)}
-h1,h2{font:500 clamp(36px,6vw,64px)/1.4 Georgia,"Noto Serif Bengali","Nirmala UI",serif;color:#172b27;margin:8px 0 24px}
-h2{font-size:26px;margin:0}
-small{color:#90503c;font-weight:600;letter-spacing:.08em}
-button,footer a{background:#23443b;color:#fffefa;border:1px solid #476459;border-radius:6px;font:600 15px/1.5 inherit;font-family:inherit;font-size:15px;padding:10px 17px;cursor:pointer}
+.site-header{position:sticky;top:0;z-index:20;background:#172b27f2;backdrop-filter:saturate(1.2) blur(8px);color:var(--sage);border-bottom:1px solid #c9df8526;box-shadow:0 6px 24px -18px #000}
+.bar{max-width:76rem;margin:auto;padding:10px clamp(16px,5vw,48px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:500 20px/1.3 var(--serif)}
+.brand i{width:11px;height:11px;border-radius:50%;background:var(--terra);box-shadow:0 0 0 4px #ad594755}
+.brand em{font-style:normal;color:#f2e6c8}
+.nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav a{padding:7px 12px;border-radius:999px;text-decoration:none;font-size:15px;color:#e6efcf}
+.nav a:hover,.nav a:focus-visible{background:#ffffff14;color:#fff}
+#back{color:var(--sage);text-decoration:none;font-size:15px}
+button,footer a{background:var(--deep);color:#fffefa;border:1px solid #476459;border-radius:10px;font-family:inherit;font-size:15px;font-weight:600;line-height:1.5;padding:10px 17px;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s}
 button:hover,footer a:hover{background:#32594e}
-header button{color:inherit;background:transparent}
-#campaign-post{white-space:pre-wrap;overflow-wrap:anywhere;background:#fffefa;padding:clamp(17px,4vw,34px);border:1px solid #dedfd6;border-inline-start:4px solid #ad5947;margin-top:15px;border-radius:4px;user-select:text}
-#campaign-status{min-height:2em;color:#23443b;font-size:15px;margin:5px 0 18px}
-section+section{border-top:1px solid #dedfd6;padding-top:22px}
-#empty{color:#58655e;margin:5px 0}
-.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9rem),1fr));gap:16px}
-.posters img{width:100%;display:block}
-dialog{width:min(92vw,60rem);border:none;background:#f8f7f2;border-radius:10px}
-dialog::backdrop{background:#091410dc}
-#view img{display:block;max-width:100%;max-height:65vh;margin:14px auto}
-@media(max-width:480px){h2{font-size:21px}button{padding:9px 12px}.row{gap:6px}}
+button:focus-visible,a:focus-visible{outline:3px solid #c9df85;outline-offset:2px}
+#language{color:var(--sage);background:transparent;border:1px solid #c9df8570;border-radius:999px;padding:6px 14px}
+#language:hover{background:#c9df851f}
+
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 85% 0%,#23443b 0%,#172b27 55%,#11211e 100%);color:#f4f1e6}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(#c9df8522 1px,transparent 1.4px) 0 0/22px 22px;mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.hero-inner{position:relative;max-width:76rem;margin:auto;padding:clamp(28px,5vw,64px) clamp(16px,5vw,48px) clamp(32px,5vw,68px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(22px,4vw,52px);align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:9px;margin:0 0 14px;padding:6px 14px 6px 10px;border-radius:999px;background:#c9df851a;border:1px solid #c9df8540;color:var(--sage);font-size:14px;font-weight:600;letter-spacing:.04em}
+.kicker svg{width:18px;height:18px;flex:none}
+h1{font:500 clamp(36px,5.4vw,66px)/1.25 var(--serif);color:#fffaf0;margin:0 0 14px}
+#lead{margin:0 0 22px;max-width:34em;color:#dfe6d6;font-size:clamp(16px,1.5vw,18.5px)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15.5px;border:1px solid transparent;transition:transform .2s,background .2s,box-shadow .2s}
+.btn.primary{background:var(--sage);color:var(--teal)}
+.btn.primary:hover{background:#d8ea9f;transform:translateY(-1px);box-shadow:0 10px 24px -14px #c9df85}
+.btn.ghost{border-color:#f4f1e655;color:#f4f1e6}
+.btn.ghost:hover{background:#ffffff12}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+.hero-stats div{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:16px;padding:12px 14px}
+.hero-stats dt{font:500 clamp(24px,2.6vw,34px)/1.2 var(--serif);color:#fffaf0}
+.hero-stats dd{margin:2px 0 0;color:#c9d4c2;font-size:14px}
+.hero-stats .places{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:transparent;border:0;padding:4px 0 0}
+.hero-stats .places[hidden]{display:none}
+.place-pill{display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4px 9px;border-radius:999px;background:#ad5947;color:#fff;font-size:14px;font-weight:600;box-shadow:0 0 0 4px #ad594733}
+.place-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#ffe2d6;animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{opacity:.4}}
+.map-card{margin:0;background:#f8f7f2;border-radius:26px;padding:10px;border:1px solid #c9df8540;box-shadow:0 30px 70px -30px #000c,0 0 0 6px #ffffff0a}
+.map-card figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 12px 10px;color:var(--teal);font-weight:600;font-size:15px}
+.map-card figcaption small{color:#90503c;font-weight:600;letter-spacing:.06em}
+.map-card iframe{display:block;width:100%;height:clamp(560px,78vh,820px);border:0;border-radius:18px;background:#f8f7f2}
+
+main{max-width:76rem;margin:auto;padding:clamp(26px,5vw,64px) clamp(16px,5vw,48px)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.section-head small,.circle small{display:block;color:#90503c;font-weight:700;letter-spacing:.08em;font-size:13.5px}
+h2{font:500 clamp(26px,3vw,36px)/1.35 var(--serif);color:var(--teal);margin:2px 0 0}
+section+section{margin-top:clamp(34px,5vw,64px);border-top:1px solid var(--line);padding-top:clamp(28px,4vw,48px)}
+.circle-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.circle-grid article{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 22px 20px;box-shadow:0 14px 30px -26px #172b27}
+.circle-grid .num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#eef2e4;color:var(--terra);font:600 18px/1 var(--serif);margin-bottom:12px}
+.circle-grid h3{margin:0 0 6px;font:500 21px/1.4 var(--serif);color:var(--teal)}
+.circle-grid p{margin:0;color:#3d4a45;font-size:15.5px}
+
+.post-card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 22px 50px -36px #172b2780;overflow:hidden}
+.post-card .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px clamp(16px,3vw,28px);border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fffefa,#f6f4ec)}
+.post-card .who{display:flex;align-items:center;gap:12px}
+.avatar{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--teal);color:var(--sage);font:600 18px/1 var(--serif)}
+#postLabel{font-size:21px}
+#copy-campaign-post{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:var(--terra);border-color:#8f4738}
+#copy-campaign-post:hover{background:#97493a}
+#copy-campaign-post.copied{background:#2f6b4f;border-color:#27593f}
+#campaign-post{white-space:pre-wrap;overflow-wrap:anywhere;padding:clamp(18px,3.5vw,36px) clamp(18px,4vw,44px);margin:0;border:0;border-inline-start:4px solid var(--terra);background:transparent;font-size:17px;line-height:1.9;user-select:text;color:#26332e}
+#campaign-status{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:40;min-height:0;margin:0;padding:0;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;background:var(--teal);color:#fffefa;border-radius:999px;font-size:15px;box-shadow:0 16px 34px -16px #000a}
+#campaign-status:not(:empty){padding:10px 20px;opacity:1;transform:translate(-50%,0)}
+
+#empty{color:var(--muted);margin:8px 0}
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,10.5rem),1fr));gap:30px 26px;margin-top:18px;perspective:1600px}
+.posters:empty{display:none}
+.posters button{position:relative;display:block;width:100%;padding:0 9px 7px 0;background:transparent;border:0;border-radius:4px;color:var(--teal);text-align:center;font-weight:600;font-size:15px;transform-style:preserve-3d;cursor:pointer}
+.posters button:hover{background:transparent}
+.posters button::before{content:"";position:absolute;z-index:0;top:4px;bottom:calc(2.4em + 3px);right:2px;width:12px;border-radius:0 3px 3px 0;background:repeating-linear-gradient(90deg,#fbf8ee 0 1.5px,#e4dcc8 1.5px 2.5px);box-shadow:inset 1px 0 2px #0000001a,1px 2px 4px #172b2726}
+.posters button::after{content:"";position:absolute;z-index:0;left:7px;right:5px;bottom:2.4em;height:8px;border-radius:0 0 3px 3px;background:repeating-linear-gradient(180deg,#fbf8ee 0 1.5px,#e0d7c2 1.5px 2.5px);box-shadow:0 2px 3px #172b2720}
+.posters img{position:relative;z-index:1;display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:2px 5px 5px 2px;background:linear-gradient(135deg,#23443b,#172b27);transform-origin:left center;box-shadow:inset 9px 0 0 -6px #00000059,inset 12px 0 10px -10px #00000066,0 10px 22px -12px #172b2799;transition:transform .5s cubic-bezier(.2,.75,.25,1),box-shadow .5s}
+.posters button:hover img,.posters button:focus-visible img{transform:translateY(-8px) rotateY(-16deg) rotateX(2deg);box-shadow:inset 9px 0 0 -6px #00000059,inset 12px 0 10px -10px #00000066,-14px 26px 34px -16px #5a3a1f80,0 18px 30px -14px #172b2799}
+.posters .caption{position:relative;z-index:1;display:block;margin-top:14px;line-height:1.5}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.posters img,.btn,button{transition:none}.posters button:hover img{transform:translateY(-3px)}}
+
+dialog{width:min(92vw,60rem);border:none;background:var(--paper);border-radius:18px;padding:clamp(16px,3vw,28px);box-shadow:0 40px 90px -30px #000}
+dialog::backdrop{background:#091410dc;backdrop-filter:blur(3px)}
+#view{perspective:1600px}
+#view img{display:block;max-width:100%;max-height:65vh;margin:18px auto;border-radius:2px 6px 6px 2px;box-shadow:inset 10px 0 0 -7px #00000059,-10px 22px 40px -18px #5a3a1f80,0 20px 40px -20px #172b27}
+dialog footer{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+footer a{text-decoration:none;display:inline-block}
+.site-footer{max-width:76rem;margin:auto;padding:22px clamp(16px,5vw,48px) 34px;color:var(--muted);font-size:14.5px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr}.circle-grid{grid-template-columns:1fr}.map-card iframe{height:clamp(620px,110vw,860px)}}
+@media(max-width:480px){h2{font-size:24px}button{padding:9px 13px}.nav a{padding:6px 8px}.hero-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.hero-stats div{padding:10px}.post-card .row{gap:8px}.brand em{display:none}}
 </style>
-<header><a id="back" href="index.html">← বইয়ে ফিরুন</a><button id="language">English</button></header>
-<iframe title="পাঠক মানচিত্র · Reader map" src="campaign/index.html" style="display:block;width:100%;height:clamp(650px,92vh,900px);border:0"></iframe>
-<main>
+<header class="site-header"><div class="bar">
+<a class="brand" id="back" href="index.html">← বইয়ে ফিরুন</a>
+<nav class="nav" aria-label="প্রচারপত্র"><a href="#reader-map" id="navMap">পাঠক মানচিত্র</a><a href="#pathchakra" id="navCircle">পাঠচক্র</a><a href="#post" id="navPost">পোস্ট</a><a href="#gallerySection" id="navGallery">গ্যালারি</a><button id="language">English</button></nav>
+</div></header>
+<section class="hero" aria-labelledby="heading">
+<div class="hero-inner">
+<div class="hero-copy">
+<p class="kicker"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="4.5" r="1.8"/><circle cx="19" cy="9" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="5" cy="9" r="1.8"/></svg><span id="kicker">আনন্দকানন পাঠচক্র</span></p>
 <small id="credit"></small>
 <h1 id="heading"></h1>
-<section>
-<div class="row"><h2 id="postLabel"></h2><button id="copy-campaign-post"></button></div>
+<p id="lead"></p>
+<div class="hero-actions"><a class="btn primary" id="ctaRead" href="index.html">বইটি পড়ুন</a><a class="btn ghost" href="#reader-map" id="ctaMap">পাঠক মানচিত্র দেখুন</a></div>
+<dl class="hero-stats" id="heroStats" hidden>
+<div><dt id="statPurchases">—</dt><dd id="statPurchasesLabel"></dd></div>
+<div><dt id="statReaders">—</dt><dd id="statReadersLabel"></dd></div>
+<div><dt id="statPlaces">—</dt><dd id="statPlacesLabel"></dd></div>
+<div class="places" id="statPlaceList" hidden></div>
+</dl>
+</div>
+<figure class="map-card" id="reader-map">
+<figcaption><span id="mapTitle">পাঠক মানচিত্র</span><small id="mapNote">লাইভ · যাচাই হওয়া ক্রয়</small></figcaption>
+<iframe id="mapFrame" title="পাঠক মানচিত্র · Reader map" src="campaign/index.html" loading="lazy"></iframe>
+</figure>
+</div>
+</section>
+<main>
+<section class="circle" id="pathchakra">
+<div class="section-head"><div><small id="circleEyebrow"></small><h2 id="circleTitle"></h2></div></div>
+<p id="circleLead"></p>
+<div class="circle-grid">
+<article><span class="num" id="c1n"></span><h3 id="c1t"></h3><p id="c1p"></p></article>
+<article><span class="num" id="c2n"></span><h3 id="c2t"></h3><p id="c2p"></p></article>
+<article><span class="num" id="c3n"></span><h3 id="c3t"></h3><p id="c3p"></p></article>
+</div>
+</section>
+<section id="post">
+<div class="post-card">
+<div class="row"><div class="who"><span class="avatar" aria-hidden="true">সু</span><h2 id="postLabel"></h2></div><button id="copy-campaign-post"></button></div>
 <div id="campaign-post"></div>
+</div>
 <div role="status" id="campaign-status"></div>
 </section>
-<section><h2 id="gallery"></h2><p id="empty"></p><div class="posters"></div></section>
+<section id="gallerySection"><div class="section-head"><h2 id="gallery"></h2></div><p id="empty"></p><div class="posters"></div></section>
 </main>
+<div class="site-footer"><span id="footBrand"></span><span id="footNote"></span></div>
 <dialog id="preview" aria-labelledby="image-title">
 <h2 id="image-title"></h2><div id="view"></div>
 <footer><button id="prev"></button><button id="next"></button><a id="download" download></a><button id="close" autofocus></button></footer>
@@ -56,7 +158,7 @@ bn:`দরজায় টোকা দিলে ভেতর থেকে কে�
 ২০ খণ্ডের এই গ্রন্থের সূচিতে আছে ধ্যান, যোগ, প্রেম, প্রকৃতি ও জীবনযাপনের শিল্প। কোন প্রশ্নটি আপনাকে সবচেয়ে বেশি ভাবায়? সূচি থেকে সেখানেই শুরু করতে পারেন।
 
 বাংলা সংস্করণে প্রতি খণ্ড ১৫০ টাকা।
-https://sushen.github.io/Ananda-Kanan/
+https://ananda-kanan-reader.onrender.com/
 
 #আনন্দকানন #বাংলাবই #আত্মজিজ্ঞাসা`,
 en:`Someone knocks. “Who is it?”
@@ -69,7 +171,7 @@ That’s where Ananda Kanan by Sushen Biswas (Su) begins. A childhood doorway, a
 The twenty-volume outline ranges from meditation and yoga to love, nature and the art of everyday living. Browse the contents and start with the question that stays with you.
 
 Written in Bengali. BDT 150 per volume for the Bengali edition.
-https://sushen.github.io/Ananda-Kanan/
+https://ananda-kanan-reader.onrender.com/
 
 #AnandaKanan #BengaliBooks #আনন্দকানন`
 }
@@ -80,16 +182,19 @@ const posters=[]
 function render(){
  const bn=lang==='bn'
  document.documentElement.lang=lang
- const labels={back:['← বইয়ে ফিরুন','← Back to book'],language:['English','বাংলা'],credit:['সুশেন বিশ্বাস (সু)','Sushen Biswas (Su)'],heading:['আনন্দকানন · প্রচারপত্র','Ananda Kanan · Campaign'],postLabel:['ফেসবুক পোস্ট','Facebook post'],'copy-campaign-post':['পোস্ট কপি করুন','Copy post'],gallery:['গ্যালারি','Gallery'],empty:['গ্যালারিতে এখনও কোনো ছবি নেই।','The gallery is empty.'],prev:['আগের ছবি','Previous'],next:['পরের ছবি','Next'],download:['মূল ফাইল ডাউনলোড করুন','Download original'],close:['বন্ধ করুন','Close']}
+ const labels={back:['← বইয়ে ফিরুন','← Back to book'],language:['English','বাংলা'],credit:['সুশেন বিশ্বাস (সু)','Sushen Biswas (Su)'],heading:['আনন্দকানন · প্রচারপত্র','Ananda Kanan · Campaign'],postLabel:['ফেসবুক পোস্ট','Facebook post'],'copy-campaign-post':['পোস্ট কপি করুন','Copy post'],gallery:['গ্যালারি','Gallery'],empty:['গ্যালারিতে এখনও কোনো ছবি নেই।','The gallery is empty.'],prev:['আগের ছবি','Previous'],next:['পরের ছবি','Next'],download:['মূল ফাইল ডাউনলোড করুন','Download original'],close:['বন্ধ করুন','Close'],navMap:['পাঠক মানচিত্র','Reader map'],navCircle:['পাঠচক্র','Study circle'],navPost:['পোস্ট','Post'],navGallery:['গ্যালারি','Gallery'],kicker:['আনন্দকানন পাঠচক্র · প্রচার','Ananda Kanan study circle · Campaign'],lead:['একটি বই, অনেক পাঠক, একটি পাঠচক্র। আনন্দকাননের পাঠকেরা দেশের কোথা থেকে পড়ছেন, নিচের মানচিত্রে দেখুন—আর পাঠচক্রে যোগ দিয়ে একসঙ্গে পড়ুন, ভাবুন ও আলাপ করুন।','One book, many readers, one study circle. See on the map below where readers of Ananda Kanan are reading from, and join the study circle to read, reflect and talk together.'],ctaRead:['বইটি পড়ুন','Read the book'],ctaMap:['পাঠক মানচিত্র দেখুন','See the reader map'],mapTitle:['পাঠক মানচিত্র','Reader map'],mapNote:['লাইভ · যাচাই হওয়া ক্রয়','Live · verified purchases'],statPurchasesLabel:['যাচাই হওয়া ক্রয়','Verified purchases'],statReadersLabel:['পাঠক','Readers'],statPlacesLabel:['স্থান','Places'],circleEyebrow:['পাঠচক্র','Study circle'],circleTitle:['একসঙ্গে পড়ি, একসঙ্গে ভাবি','Read together, reflect together'],circleLead:['পাঠচক্র মানে কয়েকজন মানুষ একই লেখা সামনে রেখে গোল হয়ে বসা—যেখানে প্রত্যেকের পাঠ আলাদা, আর সেই ভিন্নতাই আলাপকে সমৃদ্ধ করে।','A study circle is a few people sitting together around the same text, where each person reads differently, and that difference enriches the conversation.'],c1n:['১','1'],c1t:['একটি প্রশ্ন বেছে নিন','Choose a question'],c1p:['সূচি থেকে যে প্রশ্নটি আপনাকে সবচেয়ে বেশি ভাবায়, সেখান থেকেই শুরু করুন।','Start from the question in the contents that stays with you most.'],c2n:['২','2'],c2t:['বন্ধুদের ডাকুন','Invite friends'],c2p:['নিচের পোস্টটি কপি করে পরিচিতদের সঙ্গে ভাগ করুন, আর একসঙ্গে পড়ার দিন ঠিক করুন।','Copy the post below, share it with people you know, and set a day to read together.'],c3n:['৩','3'],c3t:['নিজের মতো করে বলুন','Share your own reading'],c3p:['একই অনুচ্ছেদ সবাই একভাবে বোঝেন না। পাঠচক্রে ভিন্ন পাঠই নতুন দরজা খোলে।','Not everyone reads a passage the same way. In a study circle, different readings open new doors.'],footBrand:['আনন্দকানন · সুশেন বিশ্বাস (সু)','Ananda Kanan · Sushen Biswas (Su)'],footNote:['পাঠচক্র · একসঙ্গে পড়ার আমন্ত্রণ','Study circle · an invitation to read together']}
  for(const [id,pair] of Object.entries(labels))$(id).textContent=pair[bn?0:1]
  document.title=$('heading').textContent
  $('back').href=bn?'index.html':'index.html#en'
+ $('ctaRead').href=bn?'index.html':'index.html#en'
+ tellMap()
+ renderStats()
  statusBox.textContent=''
  post.textContent=posts[lang]
  $('empty').hidden=posters.length>0
  document.querySelector('.posters').replaceChildren(...posters.map((item,i)=>{
   const button=document.createElement('button'),img=new Image()
-  img.src=item.src;img.alt=item[lang];button.append(img,item[lang])
+  img.src=item.src;img.alt=item[lang];img.loading='lazy';const caption=document.createElement('span');caption.className='caption';caption.textContent=item[lang];button.append(img,caption);button.className='book'
   button.setAttribute('aria-haspopup','dialog');button.onclick=()=>show(i)
   return button
  }))
@@ -120,6 +225,29 @@ $('copy-campaign-post').onclick=async()=>{
   if(ok)selection.removeAllRanges()
  }
  if(lang===original)statusBox.textContent=ok?(lang==='bn'?'পোস্ট কপি হয়েছে।':'Post copied.'):(lang==='bn'?'লেখাটি নির্বাচন করা হয়েছে। কপি অপশন ব্যবহার করুন।':'Post selected. Use Copy on your device.')
+ if(lang===original){$('copy-campaign-post').classList.toggle('copied',ok);clearTimeout(toastTimer);toastTimer=setTimeout(()=>{statusBox.textContent='';$('copy-campaign-post').classList.remove('copied')},3200)}
 }
+const frame=$('mapFrame')
+let toastTimer=0,mapStats=null
+function tellMap(){try{frame.contentWindow.postMessage({type:'ak-lang',lang},location.origin)}catch{}}
+frame.addEventListener('load',tellMap)
+const num=n=>lang==='bn'?Number(n||0).toLocaleString('bn-BD'):String(n||0)
+function renderStats(){
+ const box=$('heroStats')
+ if(!mapStats||!mapStats.live){box.hidden=true;return}
+ box.hidden=false
+ $('statPurchases').textContent=num(mapStats.totalPurchases)
+ $('statReaders').textContent=num(mapStats.totalReaders)
+ $('statPlaces').textContent=num(mapStats.places.length)
+ const list=$('statPlaceList')
+ list.replaceChildren(...mapStats.places.map(p=>{const s=document.createElement('span');s.className='place-pill';s.textContent=(lang==='bn'?p.bn:p.en)+' · '+num(p.count);return s}))
+ list.hidden=!mapStats.places.length
+}
+addEventListener('message',e=>{
+ if(e.origin!==location.origin||!e.data||e.data.type!=='ak-locations')return
+ const d=e.data
+ mapStats={live:d.live===true,totalPurchases:Number(d.totalPurchases)||0,totalReaders:Number(d.totalReaders)||0,places:(Array.isArray(d.places)?d.places:[]).filter(p=>p&&typeof p.bn==='string'&&typeof p.en==='string').map(p=>({bn:p.bn,en:p.en,count:Number(p.count)||0}))}
+ renderStats()
+})
 render()
 </script></html>

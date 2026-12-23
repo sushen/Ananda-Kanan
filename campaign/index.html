@@ -4,41 +4,90 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>আনন্দকানন · পাঠক মানচিত্র</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#193f36;font:17px/1.6 "Nirmala UI",sans-serif}
-header,section,.stats,li,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
-header{background:#153d34;color:#fff9ea;padding:16px 6%;font-size:23px}small,footer{font-size:14px}
-main{max-width:1100px;margin:32px auto;padding:0 5%}article{width:40%}h1{font-size:clamp(32px,4vw,50px);line-height:1.3;margin:10px 0}
-figure{width:55%;margin:0;background:radial-gradient(#c9dcd2 1px,transparent 1px) 0 0/16px 16px,#edf4ee;border-radius:26px;text-align:center;padding:12px}
-svg{width:100%;max-height:62vh}path{fill:#c4dfcb;stroke:#80b29c;stroke-width:2}
-text{font:14px "Nirmala UI";text-anchor:middle;fill:#16392f}circle{fill:#195849;stroke:white;stroke-width:2}
-.active circle{fill:#bb502d}g{cursor:pointer}g:hover circle,g:focus circle{stroke:#f3bd46;stroke-width:4}
-.stats{border-block:1px solid #d2d9cb;padding:12px 0;margin:18px 0}b{font-size:30px;margin-right:6px}
+:root{--teal:#172b27;--deep:#23443b;--paper:#f8f7f2;--terra:#ad5947;--sage:#c9df85;--line:#dedfd6;--muted:#58655e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:#202d29;font:16px/1.65 "Aptos","Nirmala UI","Segoe UI",sans-serif}
+header,section,.stats,li,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{background:var(--teal);color:var(--sage);padding:12px 5%;font:500 20px/1.4 Georgia,"Noto Serif Bengali","Nirmala UI",serif}
+.brand{display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--terra);box-shadow:0 0 0 4px #ad594740;display:inline-block}
+small,footer{font-size:13.5px}
+#mode{font:600 12.5px/1 "Nirmala UI",sans-serif;letter-spacing:.03em;color:var(--teal);background:var(--sage);padding:7px 12px;border-radius:999px;white-space:nowrap}
+#mode.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#3f8f4a;margin-right:7px;vertical-align:1px;animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+main{max-width:1120px;margin:22px auto;padding:0 4%}
+section{align-items:stretch}
+article{width:38%;display:flex;flex-direction:column}
+.eyebrow{color:#90503c;font-weight:700;letter-spacing:.08em;font-size:13px}
+h1{font:500 clamp(28px,3.6vw,44px)/1.3 Georgia,"Noto Serif Bengali","Nirmala UI",serif;color:var(--teal);margin:6px 0 10px}
+#intro{margin:0;color:#3d4a45}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.5rem,1fr));gap:10px;margin:16px 0}
+.stats span{background:#fffefa;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:block;color:var(--muted);font-size:13.5px;box-shadow:0 1px 0 #172b2708}
+.stats b{display:block;font:500 28px/1.2 Georgia,"Noto Serif Bengali",serif;color:var(--teal)}
+#places{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
+#places:empty{display:none}
+#places li{display:inline-flex}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 13px 6px 10px;border:1px solid #d9b3a8;background:#fbf1ec;color:#7a3d2e;font:600 14px/1.3 inherit;cursor:pointer}
+.pill::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--terra);box-shadow:0 0 0 3px #ad594733}
+.pill b{display:inline;font:700 14px/1 inherit;color:inherit;background:#fff;border-radius:999px;padding:3px 7px}
+.pill[aria-pressed=true]{background:var(--terra);color:#fff;border-color:var(--terra)}
+#demo{background:#fffefa;border:1px dashed #c9cbbd;border-radius:14px;padding:10px 14px;margin:6px 0}
+#demo p{margin:8px 0}
 button,a,select{font:inherit;border:1px solid #a3bcae;background:white;color:inherit;padding:8px 14px;border-radius:10px;text-decoration:none;cursor:pointer}
-button:first-of-type,a{background:#195849;color:white}footer{margin-top:20px;flex-wrap:wrap}#detail{min-height:2em;font-weight:bold}#mode{color:#f7d394}
-@media(max-width:720px){section{flex-direction:column}figure{order:-1}article,figure{width:100%}main{margin:16px auto}header{font-size:19px}}
+#add,a{background:var(--deep);color:#fffefa;border-color:#476459}
+#link{align-self:flex-start;margin:6px 0}
+#detail{min-height:2em;font-weight:700;color:var(--teal);margin:10px 0 6px;background:#eef2e4;border-left:4px solid var(--terra);border-radius:8px;padding:8px 12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:13.5px;margin-top:auto;padding-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:13px;height:13px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 0 0 1px #0000001a}
+.legend .hot{background:var(--terra)}.legend .calm{background:#2f6b5b}.legend .quiet{background:#2f6b5b;opacity:.45}
+figure{position:relative;width:60%;margin:0;background:radial-gradient(#c3d6cb 1px,transparent 1.2px) 0 0/18px 18px,linear-gradient(160deg,#f1f6f0,#e6efe8);border:1px solid #d5e0d6;border-radius:26px;text-align:center;padding:10px 12px 6px;box-shadow:inset 0 1px 0 #fff,0 18px 40px -28px #172b2780}
+svg{width:100%;max-height:64vh;display:block;margin:auto}
+.land{fill:#c4dfcb;stroke:#7fae98;stroke-width:2;stroke-linejoin:round}
+.river{fill:none;stroke:#edf4ee;stroke-width:5;stroke-linecap:round}
+text{font:13.5px "Nirmala UI","Segoe UI",sans-serif;text-anchor:middle;fill:#16392f;pointer-events:none}
+circle{fill:#2f6b5b;stroke:white;stroke-width:2}
+.pin{cursor:pointer;outline:none}
+.pin.quiet circle,.pin.calm circle{opacity:.55}
+.pin.hot circle,g.active circle{fill:var(--terra)}
+g:hover circle,g:focus circle,.pin.active circle{stroke:#f3bd46;stroke-width:4}
+.pin .label{font-weight:600;paint-order:stroke;stroke:#eef4ee;stroke-width:3px;stroke-linejoin:round}
+.pin.hot .label{fill:#7a3d2e;font-weight:700}
+.pin .num{fill:#fff;font-weight:700}
+.pulse{fill:none;stroke:var(--terra);stroke-width:2.5;opacity:0;transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite;pointer-events:none}
+@keyframes pulse{0%{transform:scale(.7);opacity:.75}100%{transform:scale(2.3);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pulse,#mode.live::before{animation:none}.pulse{opacity:.5}}
+#tip{position:absolute;pointer-events:none;background:var(--teal);color:#fffefa;padding:6px 11px;border-radius:9px;font-size:13.5px;font-weight:600;white-space:nowrap;box-shadow:0 8px 20px -10px #000;transform:translate(-50%,-125%);z-index:2}
+#tip[hidden]{display:none}
+figcaption{color:var(--muted);padding-bottom:4px}
+footer{margin-top:16px;flex-wrap:wrap;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:760px){section{flex-direction:column}figure{order:-1}article,figure{width:100%}main{margin:12px auto}header{font-size:18px}svg{max-height:none}.stats{margin:12px 0}}
 </style>
-<header>আনন্দকানন <small id="mode"></small></header>
+<header><span class="brand"><i></i><span id="brand">আনন্দকানন</span></span> <small id="mode"></small></header>
 <main><section><article>
-<small>বাংলাদেশ &nbsp; / &nbsp; পাঠক মানচিত্র</small>
-<h1>কোথায় আমাদের পাঠকেরা?</h1>
-<p>পেমেন্ট ফর্মে দেওয়া বিভাগ অনুযায়ী জমা পড়া ফর্মের সংখ্যা। একই পাঠক একাধিকবার ফর্ম জমা দিতে পারেন।</p>
-<div class="stats"><span><b id="total"></b>ফর্ম</span><span><b id="reach"></b>বিভাগ</span></div>
+<small class="eyebrow" id="eyebrow">বাংলাদেশ &nbsp; / &nbsp; পাঠক মানচিত্র</small>
+<h1 id="title">কোথায় আমাদের পাঠকেরা?</h1>
+<p id="intro">পেমেন্ট ফর্মে দেওয়া বিভাগ অনুযায়ী জমা পড়া ফর্মের সংখ্যা। একই পাঠক একাধিকবার ফর্ম জমা দিতে পারেন।</p>
+<div class="stats"><span><b id="total"></b><span id="totalLabel">ফর্ম</span></span><span><b id="reach"></b><span id="reachLabel">বিভাগ</span></span><span id="readersStat" hidden><b id="readers"></b><span id="readersLabel">পাঠক</span></span></div>
+<ul id="places" aria-label="ক্রয়ের স্থান"></ul>
 <div id="demo" hidden>
-<label>নমুনা ফর্মের বিভাগ<br><select id="place"></select></label>
+<label><span id="demoLabel">নমুনা ফর্মের বিভাগ</span><br><select id="place"></select></label>
 <p><button id="add">যোগ করুন</button> <button id="clear">সব মুছুন</button></p>
-<small>সর্বোচ্চ ৫টি নমুনা। পাতা বন্ধ করলে মুছে যাবে।</small>
+<small id="demoNote">সর্বোচ্চ ৫টি নমুনা। পাতা বন্ধ করলে মুছে যাবে।</small>
 </div>
 <a id="link" target="_blank" rel="noopener" hidden>পেমেন্ট ফর্ম খুলুন ↗</a>
 <p id="detail" aria-live="polite"></p>
+<div class="legend" id="legend"><span><i class="hot"></i><span id="lgHot">ক্রয় হয়েছে</span></span><span><i class="calm"></i><span id="lgCalm">বিভাগ</span></span><span><i class="quiet"></i><span id="lgQuiet">এখনও ক্রয় নেই</span></span></div>
 </article>
 <figure>
-<svg viewBox="0 0 400 470" aria-label="বাংলাদেশের প্রতীকী মানচিত্র">
-<path d="M55 12L88 38 118 26 138 65 126 100 149 128 230 137 272 132 311 142 358 137 338 180 314 203 285 205 275 235 302 291 331 270 356 398 335 385 337 454 309 413 300 358 262 310 250 332 232 308 220 347 191 375 172 363 153 381 134 367 110 383 95 346 88 281 67 246 85 218 25 185 42 150 76 144 80 119 39 97 22 68 54 64 35 35Z"/>
-<path style="fill:none;stroke:#edf4ee;stroke-width:5" d="M121 90Q114 181 166 225T220 340M54 206Q136 206 166 225M305 175Q228 175 217 248T239 320"/>
+<svg viewBox="0 0 400 470" role="img" aria-label="বাংলাদেশের প্রতীকী মানচিত্র">
+<path class="land" d="M55 12L88 38 118 26 138 65 126 100 149 128 230 137 272 132 311 142 358 137 338 180 314 203 285 205 275 235 302 291 331 270 356 398 335 385 337 454 309 413 300 358 262 310 250 332 232 308 220 347 191 375 172 363 153 381 134 367 110 383 95 346 88 281 67 246 85 218 25 185 42 150 76 144 80 119 39 97 22 68 54 64 35 35Z"/>
+<path class="river" d="M121 90Q114 181 166 225T220 340M54 206Q136 206 166 225M305 175Q228 175 217 248T239 320"/>
 <g id="pins"></g></svg>
-<figcaption><small>প্রতীকী মানচিত্র · বিভাগ বেছে নিন</small></figcaption>
+<div id="tip" role="tooltip" hidden></div>
+<figcaption><small id="caption">প্রতীকী মানচিত্র · বিভাগ বেছে নিন</small></figcaption>
 </figure></section>
-<footer>নাম ও ফোন নম্বর মানচিত্রে দেখানো হয় না। <span>ফর্ম জমা ≠ পেমেন্ট যাচাই</span></footer>
+<footer><span id="privacy">নাম ও ফোন নম্বর মানচিত্রে দেখানো হয় না।</span> <span id="note">ফর্ম জমা ≠ পেমেন্ট যাচাই</span></footer>
 </main>
 <script>
 const $=id=>document.getElementById(id)
@@ -58,13 +107,211 @@ function draw(){
  pin.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();pin.onclick()}}
  })
 }
-if(location.protocol==='file:' || ['localhost','127.0.0.1'].includes(location.hostname)){
+// ---- Live purchase locations (served over HTTP/HTTPS, e.g. Render or 127.0.0.1:4174) ----
+// Canonical places: key, বাংলা, English, x, y on the symbolic map, aliases.
+const PLACES=[
+ ['coxsbazar','কক্সবাজার',"Cox's Bazar",318,392,['coxsbazar','coxbazar','coxsbazaar','cox bazaar','কক্সবাজার']],
+ ['dhaka','ঢাকা','Dhaka',186,220,['dhaka','dacca','ঢাকা']],
+ ['chattogram','চট্টগ্রাম','Chattogram',296,300,['chattogram','chittagong','ctg','চট্টগ্রাম']],
+ ['sylhet','সিলেট','Sylhet',302,161,['sylhet','সিলেট']],
+ ['rajshahi','রাজশাহী','Rajshahi',82,169,['rajshahi','রাজশাহী']],
+ ['khulna','খুলনা','Khulna',123,285,['khulna','খুলনা']],
+ ['barishal','বরিশাল','Barishal',190,315,['barishal','barisal','বরিশাল']],
+ ['rangpur','রংপুর','Rangpur',88,72,['rangpur','রংপুর']],
+ ['mymensingh','ময়মনসিংহ','Mymensingh',196,158,['mymensingh','ময়মনসিংহ','মৈমনসিংহ']],
+ ['cumilla','কুমিল্লা','Cumilla',236,262,['cumilla','comilla','কুমিল্লা']],
+ ['noakhali','নোয়াখালী','Noakhali',252,318,['noakhali','নোয়াখালী','নোয়াখালি']],
+ ['feni','ফেনী','Feni',270,290,['feni','ফেনী','ফেনি']],
+ ['brahmanbaria','ব্রাহ্মণবাড়িয়া','Brahmanbaria',252,206,['brahmanbaria','bbaria','ব্রাহ্মণবাড়িয়া','ব্রাহ্মণবাড়িয়া']],
+ ['chandpur','চাঁদপুর','Chandpur',222,296,['chandpur','চাঁদপুর']],
+ ['lakshmipur','লক্ষ্মীপুর','Lakshmipur',234,318,['lakshmipur','laxmipur','লক্ষ্মীপুর']],
+ ['rangamati','রাঙামাটি','Rangamati',330,318,['rangamati','রাঙামাটি','রাঙ্গামাটি']],
+ ['bandarban','বান্দরবান','Bandarban',326,362,['bandarban','বান্দরবান']],
+ ['khagrachhari','খাগড়াছড়ি','Khagrachhari',322,262,['khagrachhari','khagrachari','খাগড়াছড়ি','খাগড়াছড়ি']],
+ ['gazipur','গাজীপুর','Gazipur',192,190,['gazipur','গাজীপুর']],
+ ['narayanganj','নারায়ণগঞ্জ','Narayanganj',200,240,['narayanganj','নারায়ণগঞ্জ']],
+ ['tangail','টাঙ্গাইল','Tangail',166,184,['tangail','টাঙ্গাইল']],
+ ['kishoreganj','কিশোরগঞ্জ','Kishoreganj',226,172,['kishoreganj','কিশোরগঞ্জ']],
+ ['faridpur','ফরিদপুর','Faridpur',156,262,['faridpur','ফরিদপুর']],
+ ['jashore','যশোর','Jashore',112,262,['jessore','jashore','যশোর']],
+ ['kushtia','কুষ্টিয়া','Kushtia',116,222,['kushtia','কুষ্টিয়া']],
+ ['satkhira','সাতক্ষীরা','Satkhira',104,318,['satkhira','সাতক্ষীরা']],
+ ['bagerhat','বাগেরহাট','Bagerhat',142,312,['bagerhat','বাগেরহাট']],
+ ['patuakhali','পটুয়াখালী','Patuakhali',196,346,['patuakhali','পটুয়াখালী']],
+ ['bhola','ভোলা','Bhola',216,346,['bhola','ভোলা']],
+ ['bogura','বগুড়া','Bogura',112,132,['bogra','bogura','বগুড়া']],
+ ['pabna','পাবনা','Pabna',124,192,['pabna','পাবনা']],
+ ['sirajganj','সিরাজগঞ্জ','Sirajganj',146,158,['sirajganj','সিরাজগঞ্জ']],
+ ['dinajpur','দিনাজপুর','Dinajpur',76,104,['dinajpur','দিনাজপুর']],
+ ['naogaon','নওগাঁ','Naogaon',92,132,['naogaon','নওগাঁ']],
+ ['joypurhat','জয়পুরহাট','Joypurhat',104,112,['joypurhat','jaipurhat','জয়পুরহাট']],
+ ['kurigram','কুড়িগ্রাম','Kurigram',106,58,['kurigram','কুড়িগ্রাম']],
+ ['gaibandha','গাইবান্ধা','Gaibandha',114,96,['gaibandha','গাইবান্ধা']],
+ ['thakurgaon','ঠাকুরগাঁও','Thakurgaon',62,62,['thakurgaon','ঠাকুরগাঁও']],
+ ['nilphamari','নীলফামারী','Nilphamari',86,42,['nilphamari','নীলফামারী']],
+ ['lalmonirhat','লালমনিরহাট','Lalmonirhat',104,36,['lalmonirhat','লালমনিরহাট']],
+ ['jamalpur','জামালপুর','Jamalpur',172,124,['jamalpur','জামালপুর']],
+ ['sherpur','শেরপুর','Sherpur',180,104,['sherpur','শেরপুর']],
+ ['netrokona','নেত্রকোণা','Netrokona',224,134,['netrokona','netrakona','নেত্রকোণা','নেত্রকোনা']],
+ ['moulvibazar','মৌলভীবাজার','Moulvibazar',300,196,['moulvibazar','moulavibazar','মৌলভীবাজার']],
+ ['habiganj','হবিগঞ্জ','Habiganj',272,184,['habiganj','হবিগঞ্জ']],
+ ['sunamganj','সুনামগঞ্জ','Sunamganj',272,140,['sunamganj','সুনামগঞ্জ']],
+ ['munshiganj','মুন্সিগঞ্জ','Munshiganj',200,258,['munshiganj','মুন্সিগঞ্জ','মুন্সীগঞ্জ']],
+ ['manikganj','মানিকগঞ্জ','Manikganj',166,216,['manikganj','মানিকগঞ্জ']],
+ ['narsingdi','নরসিংদী','Narsingdi',208,208,['narsingdi','নরসিংদী']],
+ ['gopalganj','গোপালগঞ্জ','Gopalganj',160,292,['gopalganj','গোপালগঞ্জ']],
+ ['madaripur','মাদারীপুর','Madaripur',180,286,['madaripur','মাদারীপুর']],
+ ['shariatpur','শরীয়তপুর','Shariatpur',204,282,['shariatpur','শরীয়তপুর']],
+ ['rajbari','রাজবাড়ী','Rajbari',146,244,['rajbari','রাজবাড়ী','রাজবাড়ি']],
+ ['jhenaidah','ঝিনাইদহ','Jhenaidah',116,242,['jhenaidah','jhinaidah','ঝিনাইদহ']],
+ ['chuadanga','চুয়াডাঙ্গা','Chuadanga',100,236,['chuadanga','চুয়াডাঙ্গা']],
+ ['meherpur','মেহেরপুর','Meherpur',96,218,['meherpur','মেহেরপুর']],
+ ['magura','মাগুরা','Magura',134,246,['magura','মাগুরা']],
+ ['narail','নড়াইল','Narail',130,274,['narail','নড়াইল']],
+ ['pirojpur','পিরোজপুর','Pirojpur',168,330,['pirojpur','পিরোজপুর']],
+ ['jhalokathi','ঝালকাঠি','Jhalokathi',182,330,['jhalokati','jhalokathi','ঝালকাঠি','ঝালকাঠি']],
+ ['barguna','বরগুনা','Barguna',172,356,['barguna','বরগুনা']],
+ ['natore','নাটোর','Natore',110,158,['natore','নাটোর']],
+ ['chapainawabganj','চাঁপাইনবাবগঞ্জ','Chapainawabganj',62,160,['chapainawabganj','chapainababganj','চাঁপাইনবাবগঞ্জ']],
+ ['panchagarh','পঞ্চগড়','Panchagarh',62,30,['panchagarh','পঞ্চগড়']]
+]
+const DIVISIONS=['rangpur','rajshahi','mymensingh','sylhet','dhaka','khulna','barishal','chattogram']
+function normPlace(s){
+ return String(s==null?'':s).normalize('NFC')
+  .replace(/[০-৯]/g,c=>String(c.charCodeAt(0)-2534))
+  .replace(/\u09af\u09bc/g,'\u09df').replace(/\u09a1\u09bc/g,'\u09dc').replace(/\u09a2\u09bc/g,'\u09dd')
+  .toLowerCase().replace(/['\u2018\u2019\u201b\u02bc\u0060\u00b4.]/g,'').replace(/[\s,_\-\/()]+/g,'')
+  .replace(/(জেলা|সদর|district|division|বিভাগ|city|শহর)$/,'')
+}
+const ALIAS=new Map(),PLACE=new Map()
+for(const p of PLACES){PLACE.set(p[0],p);ALIAS.set(normPlace(p[0]),p[0]);for(const a of p[5])ALIAS.set(normPlace(a),p[0])}
+function placeKey(raw){
+ const n=normPlace(raw)
+ if(!n)return ''
+ if(ALIAS.has(n))return ALIAS.get(n)
+ // tolerate "Cox's Bazar, Bangladesh" or "কক্সবাজার সদর, চট্টগ্রাম"
+ for(const [a,k] of ALIAS)if(a.length>=4&&n.startsWith(a))return k
+ return 'raw:'+n
+}
+let lang='bn',live=null,liveState='loading',livePins=[],selectedKey=null,liveAt=Date.now()
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const T={
+ bn:{brand:'আনন্দকানন',eyebrow:'বাংলাদেশ &nbsp; / &nbsp; পাঠক মানচিত্র',title:'কোথায় আমাদের পাঠকেরা?',
+  introLive:'যাচাই হওয়া ক্রয়ের সময় পাঠকেরা যে স্থান লিখেছেন, সেই অনুযায়ী। নাম, ফোন নম্বর বা লেনদেন নম্বর দেখানো হয় না।',
+  total:'ক্রয়',reach:'স্থান',readers:'পাঠক',lgHot:'ক্রয় হয়েছে',lgCalm:'বিভাগ',lgQuiet:'এখনও ক্রয় নেই',
+  caption:'প্রতীকী মানচিত্র · পিনে চাপ দিন বা মাউস রাখুন',privacy:'নাম ও ফোন নম্বর মানচিত্রে দেখানো হয় না।',note:'শুধু যাচাই হওয়া ক্রয় গণনা করা হয়',
+  loading:'লোড হচ্ছে…',live:'লাইভ ক্রয়',offline:'লাইভ তথ্য পাওয়া যায়নি',none:'এখনও কোনো যাচাই হওয়া ক্রয় নেই।',
+  purchases:n=>bn(n)+'টি ক্রয়',volumes:'খণ্ড'},
+ en:{brand:'Ananda Kanan',eyebrow:'Bangladesh &nbsp; / &nbsp; Reader map',title:'Where are our readers?',
+  introLive:'Based on the place readers entered for their verified purchases. Names, phone numbers and transaction IDs are never shown.',
+  total:'purchases',reach:'places',readers:'readers',lgHot:'Purchased from',lgCalm:'Division',lgQuiet:'No purchases yet',
+  caption:'Symbolic map · tap or hover a pin',privacy:'Names and phone numbers are never shown on the map.',note:'Only verified purchases are counted',
+  loading:'Loading…',live:'Live purchases',offline:'Live data unavailable',none:'No verified purchases yet.',
+  purchases:n=>n+(n===1?' purchase':' purchases'),volumes:'Volume'}
+}
+const num=n=>lang==='bn'?bn(n):String(n)
+function aggregate(data){
+ const groups=new Map()
+ for(const item of Array.isArray(data&&data.locations)?data.locations:[]){
+  const raw=String(item&&item.place||'').trim(),count=Math.max(0,Math.floor(Number(item&&item.count)||0))
+  if(!raw||!count)continue
+  const key=placeKey(raw),p=PLACE.get(key)
+  const g=groups.get(key)||{key,bn:p?p[1]:raw,en:p?p[2]:raw,x:p?p[3]:null,y:p?p[4]:null,count:0,volumes:new Set()}
+  g.count+=count
+  for(const v of Array.isArray(item.volumes)?item.volumes:[])if(Number.isInteger(v))g.volumes.add(v)
+  groups.set(key,g)
+ }
+ return [...groups.values()].sort((a,b)=>b.count-a.count||a.en.localeCompare(b.en))
+}
+const pinLabel=g=>lang==='bn'?g.bn:g.en
+function keyOf(el){return el.getAttribute('data-key')}
+function drawLive(){
+ const t=T[lang]
+ document.documentElement.lang=lang
+ for(const id of ['brand','title','lgHot','lgCalm','lgQuiet','caption','privacy','note'])$(id).textContent=t[id]
+ $('eyebrow').innerHTML=t.eyebrow
+ $('intro').textContent=t.introLive
+ $('totalLabel').textContent=t.total;$('reachLabel').textContent=t.reach;$('readersLabel').textContent=t.readers
+ $('readersStat').hidden=false
+ $('demo').hidden=true;$('link').hidden=true
+ const groups=live?aggregate(live):[]
+ const mapped=groups.filter(g=>g.x!=null)
+ if(selectedKey&&!groups.some(g=>g.key===selectedKey))selectedKey=null
+ if(!selectedKey&&groups.length)selectedKey=groups[0].key
+ const purchases=live?(Number(live.totalPurchases)||groups.reduce((s,g)=>s+g.count,0)):0
+ $('total').textContent=num(purchases)
+ $('reach').textContent=num(groups.length)
+ $('readers').textContent=num(live?(Number(live.totalReaders)||0):0)
+ $('places').innerHTML=groups.map(g=>'<li><button type="button" class="pill" data-key="'+esc(g.key)+'" aria-pressed="'+(g.key===selectedKey)+'">'+esc(pinLabel(g))+' <b>'+num(g.count)+'</b></button></li>').join('')
+ for(const b of $('places').querySelectorAll('.pill'))b.onclick=()=>{selectedKey=b.getAttribute('data-key');drawLive()}
+ const pins=[]
+ for(const k of DIVISIONS){const p=PLACE.get(k);if(!mapped.some(g=>g.key===k))pins.push({key:k,bn:p[1],en:p[2],x:p[3],y:p[4],count:0,volumes:new Set(),division:true})}
+ for(const g of mapped)pins.push(g)
+ livePins=pins
+ $('pins').innerHTML=pins.map(g=>{
+  const hot=g.count>0,r=hot?Math.min(26,17+g.count*2):11,label=esc(pinLabel(g))
+  return '<g class="pin '+(hot?'hot':g.division?'calm':'quiet')+(g.key===selectedKey?' active':'')+'" data-key="'+esc(g.key)+'" transform="translate('+g.x+' '+g.y+')" tabindex="0" role="button" aria-label="'+label+(hot?' · '+esc(t.purchases(g.count)):'')+'">'
+   +(hot?'<circle class="pulse" r="'+(r+2)+'"/>':'')
+   +'<circle r="'+r+'"/>'+(hot?'<text class="num" y="5">'+num(g.count)+'</text>':'')
+   +'<text class="label" y="'+(r+17)+'">'+label+'</text></g>'
+ }).join('')
+ for(const pin of Array.from($('pins').children)){
+  const key=keyOf(pin)
+  pin.onclick=()=>{selectedKey=key;drawLive();const again=Array.from($('pins').children).find(x=>keyOf(x)===key);if(again)again.focus()}
+  pin.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();pin.onclick()}}
+  pin.onmouseenter=pin.onfocus=()=>showTip(pin,key)
+  pin.onmouseleave=pin.onblur=hideTip
+ }
+ hideTip()
+ const sel=groups.find(g=>g.key===selectedKey)
+ if(liveState==='offline'&&!live)$('detail').textContent=t.offline
+ else if(!groups.length)$('detail').textContent=liveState==='loading'?t.loading:t.none
+ else if(sel){
+  const vols=[...sel.volumes].sort((a,b)=>a-b)
+  $('detail').textContent=pinLabel(sel)+' · '+t.purchases(sel.count)+(vols.length?' · '+t.volumes+' '+vols.map(num).join(', '):'')
+ }else $('detail').textContent=''
+ const mode=$('mode')
+ mode.classList.toggle('live',liveState==='live')
+ mode.textContent=liveState==='live'?t.live+' · '+new Date(liveAt).toLocaleTimeString(lang==='bn'?'bn-BD':'en-GB',{hour:'2-digit',minute:'2-digit'}):liveState==='offline'?t.offline:t.loading
+ try{if(parent!==window)parent.postMessage({type:'ak-locations',live:liveState==='live',totalPurchases:purchases,totalReaders:live?(Number(live.totalReaders)||0):0,places:groups.map(g=>({bn:g.bn,en:g.en,count:g.count,mapped:g.x!=null}))},location.origin)}catch{}
+}
+function showTip(pin,key){
+ const g=livePins.find(p=>p.key===key);if(!g)return
+ const t=T[lang],tip=$('tip'),fig=tip.parentNode
+ const vols=[...g.volumes].sort((a,b)=>a-b)
+ tip.textContent=pinLabel(g)+(g.count?' · '+t.purchases(g.count)+(vols.length?' · '+t.volumes+' '+vols.map(num).join(', '):''):' · '+(g.division?t.lgQuiet:''))
+ const a=pin.getBoundingClientRect(),f=fig.getBoundingClientRect()
+ tip.style.left=(a.left-f.left+a.width/2)+'px'
+ tip.style.top=(a.top-f.top+a.height*0.3)+'px'
+ tip.hidden=false
+}
+function hideTip(){$('tip').hidden=true}
+async function loadLive(){
+ try{
+  const res=await fetch('/campaign/locations',{cache:'no-store',headers:{Accept:'application/json'}})
+  if(!res.ok)throw Error('bad status')
+  const data=await res.json()
+  if(!data||!Array.isArray(data.locations)||data.available===false)throw Error('unavailable')
+  live=data;liveState='live';liveAt=Date.now()
+ }catch{liveState=live?'live':'offline'}
+ drawLive()
+}
+function startLive(){
+ try{if(parent!==window&&parent.document.documentElement.lang==='en')lang='en'}catch{}
+ addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.type==='ak-lang'&&T[e.data.lang]){lang=e.data.lang;drawLive()}})
+ drawLive()
+ loadLive()
+ setInterval(loadLive,60000)
+}
+if(location.protocol!=='http:'&&location.protocol!=='https:'){
  $('mode').textContent='স্থানীয় নমুনা'
  $('demo').hidden=false
  points.forEach(([name])=>$('place').add(new Option(name)))
  $('clear').onclick=()=>{counts.fill(0);draw()}
  $('add').onclick=()=>{selected=$('place').selectedIndex;counts[selected]++;draw()}
  draw()
+}else if(location.protocol==='http:'||location.protocol==='https:'){
+ startLive()
 }else if(window.google?.script?.run){
  $('mode').textContent='লোড হচ্ছে…'
  function refresh(){
