@@ -12,7 +12,8 @@ const hosted=process.env.RENDER==='true'
 const pages=new Map([
  ['/campaign.html', 'campaign.html'],
  ['/campaign/index.html', 'campaign/index.html'],
- ['/usdt-qr.png', 'usdt-qr.png']
+ ['/usdt-qr.png', 'usdt-qr.png'],
+ ['/campaign/pathchakra-vangogh.jpg', 'campaign/pathchakra-vangogh.jpg']
 ])
 
 // Reader map data: aggregated, verified purchase places from the separate, read-only campaign Apps Script
@@ -86,7 +87,7 @@ createServer(async(req,res)=>{
  if(!['GET','HEAD'].includes(req.method))return res.writeHead(405,{Allow:'GET, HEAD'}).end()
  try{
   const data=await readFile(new URL(file,import.meta.url))
-  res.setHeader('Content-Type',file.endsWith('.png')?'image/png':'text/html; charset=utf-8')
+  res.setHeader('Content-Type',file.endsWith('.png')?'image/png':file.endsWith('.jpg')||file.endsWith('.jpeg')?'image/jpeg':'text/html; charset=utf-8')
   res.end(data)
  }catch{
   res.writeHead(500).end()

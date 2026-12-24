@@ -51,6 +51,7 @@ h1{font:500 clamp(36px,5.4vw,66px)/1.25 var(--serif);color:#fffaf0;margin:0 0 14
 .map-card figcaption small{color:#90503c;font-weight:600;letter-spacing:.06em}
 .map-card iframe{display:block;width:100%;height:clamp(560px,78vh,820px);border:0;border-radius:18px;background:#f8f7f2}
 
+.top-post{max-width:76rem;margin:auto;padding:clamp(22px,4vw,40px) clamp(16px,5vw,48px) clamp(26px,4vw,44px)}
 main{max-width:76rem;margin:auto;padding:clamp(26px,5vw,64px) clamp(16px,5vw,48px)}
 .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .section-head small,.circle small{display:block;color:#90503c;font-weight:700;letter-spacing:.08em;font-size:13.5px}
@@ -98,8 +99,18 @@ footer a{text-decoration:none;display:inline-block}
 </style>
 <header class="site-header"><div class="bar">
 <a class="brand" id="back" href="index.html">← বইয়ে ফিরুন</a>
-<nav class="nav" aria-label="প্রচারপত্র"><a href="#reader-map" id="navMap">পাঠক মানচিত্র</a><a href="#pathchakra" id="navCircle">পাঠচক্র</a><a href="#post" id="navPost">পোস্ট</a><a href="#gallerySection" id="navGallery">গ্যালারি</a><button id="language">English</button></nav>
+<nav class="nav" aria-label="প্রচারপত্র"><a href="#post" id="navPost">পোস্ট</a><a href="#gallerySection" id="navGallery">গ্যালারি</a><a href="#reader-map" id="navMap">পাঠক মানচিত্র</a><a href="#pathchakra" id="navCircle">পাঠচক্র</a><button id="language">English</button></nav>
 </div></header>
+<div class="top-post">
+<section id="post">
+<div class="post-card">
+<div class="row"><div class="who"><span class="avatar" aria-hidden="true">সু</span><h2 id="postLabel"></h2></div><button id="copy-campaign-post"></button></div>
+<div id="campaign-post"></div>
+</div>
+<div role="status" id="campaign-status"></div>
+</section>
+<section id="gallerySection"><div class="section-head"><h2 id="gallery"></h2></div><p id="empty"></p><div class="posters"></div></section>
+</div>
 <section class="hero" aria-labelledby="heading">
 <div class="hero-inner">
 <div class="hero-copy">
@@ -131,14 +142,6 @@ footer a{text-decoration:none;display:inline-block}
 <article><span class="num" id="c3n"></span><h3 id="c3t"></h3><p id="c3p"></p></article>
 </div>
 </section>
-<section id="post">
-<div class="post-card">
-<div class="row"><div class="who"><span class="avatar" aria-hidden="true">সু</span><h2 id="postLabel"></h2></div><button id="copy-campaign-post"></button></div>
-<div id="campaign-post"></div>
-</div>
-<div role="status" id="campaign-status"></div>
-</section>
-<section id="gallerySection"><div class="section-head"><h2 id="gallery"></h2></div><p id="empty"></p><div class="posters"></div></section>
 </main>
 <div class="site-footer"><span id="footBrand"></span><span id="footNote"></span></div>
 <dialog id="preview" aria-labelledby="image-title">
@@ -148,41 +151,33 @@ footer a{text-decoration:none;display:inline-block}
 <script>
 const $=id=>document.getElementById(id)
 const posts={
-bn:`দরজায় টোকা দিলে ভেতর থেকে কেউ জিজ্ঞেস করেন, ‘কে?’
-আমরা বলি, ‘আমি।’ ওপাশের মানুষটি গলা চিনে দরজা খুলে দেন।
+bn:`একটি বই, কয়েকজন মানুষ, একসঙ্গে পড়া—এই নিয়েই আনন্দকানন পাঠচক্র।
 
-কিন্তু নিজেকেই যদি জিজ্ঞেস করি, ‘আমি কে?’
+সু-এর ‘আনন্দকানন’-এ আছে ধ্যান, যোগ, প্রেম, প্রকৃতি ও জীবনযাপনের শিল্প। একসঙ্গে বসলে একই লেখা থেকে নতুন ভাবনা জাগে।
 
-এই প্রশ্ন দিয়ে শুরু সুশেন বিশ্বাস (সু)-এর আনন্দকানন। কখনও শৈশবের বাড়ির দরজায়, কখনও নদীর ঘাটে, কখনও গানের খাতায় দম নেওয়ার ছোট্ট দাগটিতে এসে ধরা দেয় শরীর, স্মৃতি আর মনের সম্পর্ক।
+কাছের মানুষদের নিয়ে একটি দিন ঠিক করুন। পাঠচক্রে বসুন, পড়ুন, আলাপ করুন।
 
-২০ খণ্ডের এই গ্রন্থের সূচিতে আছে ধ্যান, যোগ, প্রেম, প্রকৃতি ও জীবনযাপনের শিল্প। কোন প্রশ্নটি আপনাকে সবচেয়ে বেশি ভাবায়? সূচি থেকে সেখানেই শুরু করতে পারেন।
-
-বাংলা সংস্করণে প্রতি খণ্ড ১৫০ টাকা।
 https://ananda-kanan-reader.onrender.com/
 
-#আনন্দকানন #বাংলাবই #আত্মজিজ্ঞাসা`,
-en:`Someone knocks. “Who is it?”
-“It’s me.” A familiar voice is enough to open the door.
+#আনন্দকানন #পাঠচক্র #বাংলাবই`,
+en:`One book, a few friends, reading together—that is the Ananda Kanan Pathchakra.
 
-But what if you’re the one asking yourself, “Who am I?”
+Ananda Kanan by Su explores meditation, yoga, love, nature, and the art of living. Read together, the same page sparks new insight.
 
-That’s where Ananda Kanan by Sushen Biswas (Su) begins. A childhood doorway, a river crossing and a singer’s pencil marks for breath become ways to explore memory, the body and the mind.
+Pick a day with people you care about. Sit together, read, and talk.
 
-The twenty-volume outline ranges from meditation and yoga to love, nature and the art of everyday living. Browse the contents and start with the question that stays with you.
-
-Written in Bengali. BDT 150 per volume for the Bengali edition.
 https://ananda-kanan-reader.onrender.com/
 
-#AnandaKanan #BengaliBooks #আনন্দকানন`
+#AnandaKanan #Pathchakra #BengaliBooks #আনন্দকানন`
 }
 let lang='bn',index=0
 const dialog=$('preview'),post=$('campaign-post'),statusBox=$('campaign-status')
 // Later, add local files here as objects with src, bn and en fields.
-const posters=[]
+const posters=[{src:'campaign/pathchakra-vangogh.jpg',bn:'আনন্দকানন পাঠচক্র — একসঙ্গে পড়া ও আলাপ',en:'Ananda Kanan Pathchakra — reading and reflecting together'}]
 function render(){
  const bn=lang==='bn'
  document.documentElement.lang=lang
- const labels={back:['← বইয়ে ফিরুন','← Back to book'],language:['English','বাংলা'],credit:['সুশেন বিশ্বাস (সু)','Sushen Biswas (Su)'],heading:['আনন্দকানন · প্রচারপত্র','Ananda Kanan · Campaign'],postLabel:['ফেসবুক পোস্ট','Facebook post'],'copy-campaign-post':['পোস্ট কপি করুন','Copy post'],gallery:['গ্যালারি','Gallery'],empty:['গ্যালারিতে এখনও কোনো ছবি নেই।','The gallery is empty.'],prev:['আগের ছবি','Previous'],next:['পরের ছবি','Next'],download:['মূল ফাইল ডাউনলোড করুন','Download original'],close:['বন্ধ করুন','Close'],navMap:['পাঠক মানচিত্র','Reader map'],navCircle:['পাঠচক্র','Study circle'],navPost:['পোস্ট','Post'],navGallery:['গ্যালারি','Gallery'],kicker:['আনন্দকানন পাঠচক্র · প্রচার','Ananda Kanan study circle · Campaign'],lead:['একটি বই, অনেক পাঠক, একটি পাঠচক্র। আনন্দকাননের পাঠকেরা দেশের কোথা থেকে পড়ছেন, নিচের মানচিত্রে দেখুন—আর পাঠচক্রে যোগ দিয়ে একসঙ্গে পড়ুন, ভাবুন ও আলাপ করুন।','One book, many readers, one study circle. See on the map below where readers of Ananda Kanan are reading from, and join the study circle to read, reflect and talk together.'],ctaRead:['বইটি পড়ুন','Read the book'],ctaMap:['পাঠক মানচিত্র দেখুন','See the reader map'],mapTitle:['পাঠক মানচিত্র','Reader map'],mapNote:['লাইভ · যাচাই হওয়া ক্রয়','Live · verified purchases'],statPurchasesLabel:['যাচাই হওয়া ক্রয়','Verified purchases'],statReadersLabel:['পাঠক','Readers'],statPlacesLabel:['স্থান','Places'],circleEyebrow:['পাঠচক্র','Study circle'],circleTitle:['একসঙ্গে পড়ি, একসঙ্গে ভাবি','Read together, reflect together'],circleLead:['পাঠচক্র মানে কয়েকজন মানুষ একই লেখা সামনে রেখে গোল হয়ে বসা—যেখানে প্রত্যেকের পাঠ আলাদা, আর সেই ভিন্নতাই আলাপকে সমৃদ্ধ করে।','A study circle is a few people sitting together around the same text, where each person reads differently, and that difference enriches the conversation.'],c1n:['১','1'],c1t:['একটি প্রশ্ন বেছে নিন','Choose a question'],c1p:['সূচি থেকে যে প্রশ্নটি আপনাকে সবচেয়ে বেশি ভাবায়, সেখান থেকেই শুরু করুন।','Start from the question in the contents that stays with you most.'],c2n:['২','2'],c2t:['বন্ধুদের ডাকুন','Invite friends'],c2p:['নিচের পোস্টটি কপি করে পরিচিতদের সঙ্গে ভাগ করুন, আর একসঙ্গে পড়ার দিন ঠিক করুন।','Copy the post below, share it with people you know, and set a day to read together.'],c3n:['৩','3'],c3t:['নিজের মতো করে বলুন','Share your own reading'],c3p:['একই অনুচ্ছেদ সবাই একভাবে বোঝেন না। পাঠচক্রে ভিন্ন পাঠই নতুন দরজা খোলে।','Not everyone reads a passage the same way. In a study circle, different readings open new doors.'],footBrand:['আনন্দকানন · সুশেন বিশ্বাস (সু)','Ananda Kanan · Sushen Biswas (Su)'],footNote:['পাঠচক্র · একসঙ্গে পড়ার আমন্ত্রণ','Study circle · an invitation to read together']}
+ const labels={back:['← বইয়ে ফিরুন','← Back to book'],language:['English','বাংলা'],credit:['সু','Su'],heading:['আনন্দকানন · প্রচারপত্র','Ananda Kanan · Campaign'],postLabel:['ফেসবুক পোস্ট','Facebook post'],'copy-campaign-post':['পোস্ট কপি করুন','Copy post'],gallery:['গ্যালারি','Gallery'],empty:['গ্যালারিতে এখনও কোনো ছবি নেই।','The gallery is empty.'],prev:['আগের ছবি','Previous'],next:['পরের ছবি','Next'],download:['মূল ফাইল ডাউনলোড করুন','Download original'],close:['বন্ধ করুন','Close'],navMap:['পাঠক মানচিত্র','Reader map'],navCircle:['পাঠচক্র','Study circle'],navPost:['পোস্ট','Post'],navGallery:['গ্যালারি','Gallery'],kicker:['আনন্দকানন পাঠচক্র · প্রচার','Ananda Kanan study circle · Campaign'],lead:['একটি বই, অনেক পাঠক, একটি পাঠচক্র। আনন্দকাননের পাঠকেরা দেশের কোথা থেকে পড়ছেন, নিচের মানচিত্রে দেখুন—আর পাঠচক্রে যোগ দিয়ে একসঙ্গে পড়ুন, ভাবুন ও আলাপ করুন।','One book, many readers, one study circle. See on the map below where readers of Ananda Kanan are reading from, and join the study circle to read, reflect and talk together.'],ctaRead:['বইটি পড়ুন','Read the book'],ctaMap:['পাঠক মানচিত্র দেখুন','See the reader map'],mapTitle:['পাঠক মানচিত্র','Reader map'],mapNote:['লাইভ · যাচাই হওয়া ক্রয়','Live · verified purchases'],statPurchasesLabel:['যাচাই হওয়া ক্রয়','Verified purchases'],statReadersLabel:['পাঠক','Readers'],statPlacesLabel:['স্থান','Places'],circleEyebrow:['পাঠচক্র','Study circle'],circleTitle:['একসঙ্গে পড়ি, একসঙ্গে ভাবি','Read together, reflect together'],circleLead:['পাঠচক্র মানে কয়েকজন মানুষ একই লেখা সামনে রেখে গোল হয়ে বসা—যেখানে প্রত্যেকের পাঠ আলাদা, আর সেই ভিন্নতাই আলাপকে সমৃদ্ধ করে।','A study circle is a few people sitting together around the same text, where each person reads differently, and that difference enriches the conversation.'],c1n:['১','1'],c1t:['একটি প্রশ্ন বেছে নিন','Choose a question'],c1p:['সূচি থেকে যে প্রশ্নটি আপনাকে সবচেয়ে বেশি ভাবায়, সেখান থেকেই শুরু করুন।','Start from the question in the contents that stays with you most.'],c2n:['২','2'],c2t:['বন্ধুদের ডাকুন','Invite friends'],c2p:['নিচের পোস্টটি কপি করে পরিচিতদের সঙ্গে ভাগ করুন, আর একসঙ্গে পড়ার দিন ঠিক করুন।','Copy the post below, share it with people you know, and set a day to read together.'],c3n:['৩','3'],c3t:['নিজের মতো করে বলুন','Share your own reading'],c3p:['একই অনুচ্ছেদ সবাই একভাবে বোঝেন না। পাঠচক্রে ভিন্ন পাঠই নতুন দরজা খোলে।','Not everyone reads a passage the same way. In a study circle, different readings open new doors.'],footBrand:['আনন্দকানন · সু','Ananda Kanan · Su'],footNote:['পাঠচক্র · একসঙ্গে পড়ার আমন্ত্রণ','Study circle · an invitation to read together']}
  for(const [id,pair] of Object.entries(labels))$(id).textContent=pair[bn?0:1]
  document.title=$('heading').textContent
  $('back').href=bn?'index.html':'index.html#en'
