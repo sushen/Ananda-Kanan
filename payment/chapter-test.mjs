@@ -4,6 +4,7 @@ import {randomBytes} from 'node:crypto'
 const read=file=>readFileSync(new URL(file,import.meta.url),'utf8')
 const endpoint=process.env.APPS_SCRIPT_URL?.trim()||read('Preview.gs').match(/https:\/\/script.google.com\/macros\/s\/[^#]+/)[0]
 import {pathToFileURL} from 'node:url'
+import {verifyUsdt,usedUsdtTx} from './usdt-verify.mjs'
 async function verify(ticket,browser,id,request){
  const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:request?'volume':'chapterTest',browser,ticket,id,...request}),signal:AbortSignal.timeout(25000)})
  if(!r.ok)throw Error('Verifier unavailable')
@@ -67,6 +68,18 @@ export function paymentHandler(file){
    if(typeof result.matched!=='boolean'||typeof result.pending!=='boolean')return res.writeHead(400).end('Connection rejected. Check the private link.')
    writeFileSync(file,JSON.stringify({ticket}),{flag:'wx',mode:0o600})
    return res.writeHead(303,{Location:'/'}).end()
+  }
+  if(req.url==='/usdt-verify'){
+   let usdtBody
+   try{usdtBody=JSON.parse(body)}catch{return res.writeHead(400).end()}
+   const volume=usdtBody?.volume, txHash=String(usdtBody?.txHash||'').trim().toLowerCase()
+   if(!Number.isInteger(volume)||volume<1||volume>20||!/^0x[0-9a-f]{64}$/.test(txHash))return send({reason:'bad'})
+   const usedFor=usedUsdtTx.get(txHash)
+   if(usedFor&&usedFor!==volume)return send({reason:'used'})
+   const verdict=await verifyUsdt(txHash)
+   if(!verdict.ok)return send({reason:verdict.reason})
+   usedUsdtTx.set(txHash,volume)
+   return send({chapters:chapters(volume),network:'BSC',amount:verdict.amount})
   }
   if(!['/check','/resume'].includes(req.url)||!hasTicket(file))return send({error:'পেমেন্ট যাচাই এখন বন্ধ আছে। টাকা পাঠাবেন না।'})
   const {volume,id,profile,spend}=JSON.parse(body)
