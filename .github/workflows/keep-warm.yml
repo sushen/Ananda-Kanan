@@ -1,0 +1,15 @@
+﻿name: Keep Render Awake
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Ananda Kanan Reader
+        run: |
+          code=$(curl -fsS --max-time 60 -o /dev/null -w "%{http_code}" https://ananda-kanan-reader.onrender.com/)
+          echo "HTTP $code"
