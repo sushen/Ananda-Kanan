@@ -4,7 +4,7 @@ import {randomBytes} from 'node:crypto'
 const read=file=>readFileSync(new URL(file,import.meta.url),'utf8')
 const endpoint=process.env.APPS_SCRIPT_URL?.trim()||read('Preview.gs').match(/https:\/\/script.google.com\/macros\/s\/[^#]+/)[0]
 import {pathToFileURL} from 'node:url'
-import {verifyUsdt,usedUsdtTx} from './usdt-verify.mjs'
+import {verifyUsdt,usedUsdtTx,createUsdtSession,pollUsdtSession} from './usdt-verify.mjs'
 async function verify(ticket,browser,id,request){
  const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:request?'volume':'chapterTest',browser,ticket,id,...request}),signal:AbortSignal.timeout(25000)})
  if(!r.ok)throw Error('Verifier unavailable')
@@ -79,7 +79,20 @@ export function paymentHandler(file){
    const verdict=await verifyUsdt(txHash)
    if(!verdict.ok)return send({reason:verdict.reason})
    usedUsdtTx.set(txHash,volume)
-   return send({chapters:chapters(volume),network:'BSC',amount:verdict.amount})
+   return send({chapters:chapters(volume),network:'BSC',amount:verdict.amount,from:verdict.from||''})
+  }
+  if(req.url==='/usdt-session'||req.url==='/usdt-poll'){
+   let usdtBody
+   try{usdtBody=JSON.parse(body)}catch{return res.writeHead(400).end()}
+   const volume=usdtBody?.volume
+   if(!Number.isInteger(volume)||volume<1||volume>20)return res.writeHead(400).end()
+   if(req.url==='/usdt-session')return send(await createUsdtSession(cookie,volume))
+   const polled=await pollUsdtSession(cookie,volume)
+   if(polled.status==='paid'){
+    const {chaptersVolume,...rest}=polled
+    return send({...rest,chapters:chapters(volume)})
+   }
+   return send(polled)
   }
   if(!['/check','/resume'].includes(req.url)||!hasTicket(file))return send({error:'পেমেন্ট যাচাই এখন বন্ধ আছে। টাকা পাঠাবেন না।'})
   const {volume,id,profile,spend}=JSON.parse(body)

@@ -72,7 +72,7 @@ createServer(async(req,res)=>{
  res.setHeader('Cache-Control','no-store')
  if(req.headers.host!=='127.0.0.1:'+port && !(hosted&&req.headers.host))return res.writeHead(403).end()
  const path=req.url.split('?')[0]
- if(['/', '/index.html','/setup','/check','/resume','/usdt-verify'].includes(path)){
+ if(['/', '/index.html','/setup','/check','/resume','/usdt-verify','/usdt-session','/usdt-poll'].includes(path)){
   req.url=path==='/index.html'?'/':path
   return chapterPayment(req,res)
  }
